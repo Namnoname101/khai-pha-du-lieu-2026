@@ -1,0 +1,1544 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper, top=2.6cm, bottom=2.5cm, left=2.6cm, right=2.0cm, headheight=15pt]{geometry}
+
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array, booktabs, multirow, longtable}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, trees, shadows}
+\usepackage{hyperref}
+
+\definecolor{uednavy}{HTML}{1B365D}
+\definecolor{uedblue}{HTML}{0F4C81}
+\definecolor{uedice}{HTML}{E8F1F8}
+\definecolor{uedcodebg}{HTML}{F8FAFC}
+\definecolor{uedborder}{HTML}{94A3B8}
+\definecolor{uedgreen}{HTML}{15803D}
+\definecolor{uedred}{HTML}{B91C1C}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=uednavy,
+    urlcolor=uedblue,
+    pdftitle={Báo cáo Kết thúc Học phần Khai phá dữ liệu - ĐH Sư phạm Đà Nẵng}
+}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{\textcolor{uednavy}{Báo cáo Kết thúc Học phần: Khai phá Dữ liệu}}}
+\fancyhead[R]{\small\textit{\textcolor{uednavy}{Khoa Toán-Tin --- Trường ĐH Sư phạm, ĐHĐN}}}
+\fancyfoot[L]{\small\textit{GVHD: TS. Nguyễn Thị Ngọc Anh}}
+\fancyfoot[R]{\small\textbf{Trang \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\newcommand{\TenSinhVien}{Trương Công Quảng Đại}
+\newcommand{\MaSinhVien}{3120224021}
+\newcommand{\LopSinhHoat}{24CNTT3}
+\newcommand{\ThoiGianBaoCao}{Đà Nẵng, tháng 11 năm 2026}
+
+\lstdefinestyle{customcode}{
+    backgroundcolor=\color{uedcodebg},
+    basicstyle=\ttfamily\small,
+    frame=tb,
+    framerule=0.8pt,
+    rulecolor=\color{uednavy},
+    keywordstyle=\color{uedblue}\bfseries,
+    commentstyle=\color{uedgreen}\itshape,
+    stringstyle=\color{uedred},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    tabsize=4,
+    xleftmargin=15pt,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+\lstset{style=customcode}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=1.8pt, color=uednavy]
+            ($(current page.north west) + (1.6cm,-1.5cm)$)
+            rectangle
+            ($(current page.south east) + (-1.6cm,1.5cm)$);
+        \draw[line width=0.6pt, color=uednavy]
+            ($(current page.north west) + (1.78cm,-1.68cm)$)
+            rectangle
+            ($(current page.south east) + (-1.78cm,1.68cm)$);
+        \foreach \x/\y in {1.6/-1.5, -1.6/-1.5, 1.6/1.5, -1.6/1.5} {
+            \fill[uednavy] ($(current page.north west) + (1.6cm,-1.5cm)$) circle (2.2pt);
+        }
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.5cm}
+    {\Large \textbf{\textcolor{uednavy}{ĐẠI HỌC ĐÀ NẴNG}}\\[0.22cm]}
+    {\Large \textbf{\textcolor{uednavy}{TRƯỜNG ĐẠI HỌC SƯ PHẠM}}\\[0.22cm]}
+    {\large \textbf{KHOA TOÁN -- TIN}\\[0.18cm]}
+    \textcolor{uednavy}{\rule{4.5cm}{0.8pt}}\\[1.1cm]
+
+    \IfFileExists{logo_ued.jpg}{
+        \includegraphics[width=3.6cm]{logo_ued.jpg}\\[1.2cm]
+    }{
+        \IfFileExists{logo_ued.png}{
+            \includegraphics[width=3.6cm]{logo_ued.png}\\[1.2cm]
+        }{\vspace{3.5cm}}
+    }
+
+    {\fontsize{23}{29}\selectfont \textcolor{uednavy}{\textbf{BÁO CÁO KẾT THÚC HỌC PHẦN}}\\[0.45cm]}
+    {\fontsize{18}{24}\selectfont \textcolor{uedblue}{\textbf{HỌC PHẦN: KHAI PHÁ DỮ LIỆU}}\\[2.0cm]}
+
+    \begin{tikzpicture}
+        \node[draw=uednavy, fill=uedice!55, rounded corners=6pt, line width=0.7pt, inner sep=14pt, text width=11.2cm] {
+            \large
+            \textbf{Giảng viên hướng dẫn:} TS. Nguyễn Thị Ngọc Anh\\[0.35cm]
+            \textbf{Sinh viên thực hiện:} \TenSinhVien\\[0.35cm]
+            \textbf{Mã sinh viên:} \MaSinhVien\\[0.35cm]
+            \textbf{Lớp sinh hoạt:} \LopSinhHoat
+        };
+    \end{tikzpicture}
+
+    \vfill
+    {\large \textit{\ThoiGianBaoCao}}
+    \vspace*{0.4cm}
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{PHẦN I. LÝ THUYẾT}
+
+\subsection{Khai phá dữ liệu (Data Mining)}
+
+\subsubsection{Khái niệm khai phá dữ liệu}
+\textbf{Khai phá dữ liệu (\textit{Data Mining})} là quá trình phân tích, sàng lọc và trích xuất các quy luật, mẫu hình (\textit{patterns}) hoặc mối tương quan tiềm ẩn, chưa từng biết trước, có tính mới và mang lại giá trị thực tiễn từ các tập dữ liệu có quy mô lớn. Dưới góc độ hệ thống, Khai phá dữ liệu là công đoạn trung tâm trong chuỗi tiến trình \textbf{Khám phá tri thức trong cơ sở dữ liệu (\textit{KDD --- Knowledge Discovery in Databases})}, giúp chuyển hóa dữ liệu thô nghèo thông tin thành tri thức bậc cao phục vụ ra quyết định.
+
+\subsubsection{Các lĩnh vực liên quan tới Khai phá dữ liệu và sự liên hệ}
+Khai phá dữ liệu không tồn tại độc lập mà được hình thành từ sự hội tụ của 5 lĩnh vực khoa học nền tảng:
+
+\begin{center}
+\begin{tikzpicture}[
+    central/.style={ellipse, draw=uednavy, fill=uednavy, text=white, thick, minimum width=3.8cm, minimum height=1.2cm, font=\bfseries\small, align=center},
+    leaf/.style={rectangle, rounded corners=4pt, draw=uedblue, fill=uedice, thick, minimum width=3.6cm, minimum height=0.9cm, font=\footnotesize\bfseries, align=center},
+    link/.style={draw=uednavy, thick, Stealth-Stealth}
+]
+    \node[central] (dm) {KHAI PHÁ\\DỮ LIỆU};
+    \node[leaf, above left=0.8cm and 1.2cm of dm] (db) {Cơ sở dữ liệu \&\\Kho dữ liệu (DW)};
+    \node[leaf, above right=0.8cm and 1.2cm of dm] (ml) {Học máy \&\\Trí tuệ nhân tạo};
+    \node[leaf, below left=0.8cm and 1.2cm of dm] (st) {Thống kê học \&\\Xác suất};
+    \node[leaf, below right=0.8cm and 1.2cm of dm] (vi) {Trực quan hóa \&\\Đồ họa máy tính};
+    \node[leaf, below=1.2cm of dm] (hp) {Tính toán song song\\\& Hiệu năng cao};
+
+    \draw[link] (dm) -- (db);
+    \draw[link] (dm) -- (ml);
+    \draw[link] (dm) -- (st);
+    \draw[link] (dm) -- (vi);
+    \draw[link] (dm) -- (hp);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+    \item \textbf{Cơ sở dữ liệu và Kho dữ liệu (\textit{Databases \& Data Warehouses}):} Đóng vai trò nền tảng lưu trữ, tổ chức đa chiều (OLAP), lập chỉ mục và cung cấp cơ chế truy xuất dữ liệu khối lượng lớn một cách bền vững cho các thuật toán khai phá.
+    \item \textbf{Học máy và Trí tuệ nhân tạo (\textit{Machine Learning \& AI}):} Cung cấp hệ thống thuật toán học tự động từ dữ liệu (cây quyết định, phân lớp láng giềng, phân cụm) để mô hình hóa các ranh giới quyết định phức tạp.
+    \item \textbf{Thống kê học và Lý thuyết xác suất (\textit{Statistics \& Probability}):} Cung cấp công cụ toán học để ước lượng phân phối, kiểm định độ tin cậy của mẫu, đánh giá phương sai và lọc nhiễu dữ liệu.
+    \item \textbf{Trực quan hóa dữ liệu (\textit{Data Visualization}):} Biểu diễn dữ liệu nhiều chiều và kết quả khai phá thành các đồ thị trực quan (Scatter Plot, Heatmap, Cây luật) giúp chuyên gia dễ dàng diễn giải tri thức.
+    \item \textbf{Tính toán hiệu năng cao (\textit{High-Performance Computing}):} Hỗ trợ xử lý phân tán và song song để các thuật toán khai phá vận hành khả thi trên dữ liệu lớn (\textit{Big Data}).
+\end{enumerate}
+
+\subsubsection{Các nhiệm vụ của Khai phá dữ liệu}
+Dựa vào mục tiêu đầu ra, các nhiệm vụ của Khai phá dữ liệu được phân làm 2 nhóm lớn:
+\begin{itemize}
+    \item \textbf{Nhóm nhiệm vụ Dự báo (\textit{Predictive Data Mining}):} Sử dụng các biến độc lập đã biết để suy diễn giá trị của biến mục tiêu chưa biết:
+    \begin{enumerate}
+        \item \textit{Phân lớp (Classification):} Gán đối tượng vào một nhãn lớp rời rạc đã định nghĩa trước (ví dụ: chẩn đoán bệnh nhân \texttt{Có bệnh} hay \texttt{Không bệnh}).
+        \item \textit{Hồi quy (Regression):} Ước lượng một giá trị số thực liên tục (ví dụ: dự báo doanh số quý tới, dự báo nồng độ đường huyết).
+        \item \textit{Phát hiện bất thường (Deviation / Anomaly Detection):} Nhận diện các quan sát có hành vi lệch chuẩn đột biến so với phần còn lại.
+    \end{enumerate}
+    \item \textbf{Nhóm nhiệm vụ Mô tả (\textit{Descriptive Data Mining}):} Khám phá cấu trúc nội tại và tóm tắt đặc trưng của tập dữ liệu:
+    \begin{enumerate}\setcounter{enumi}{3}
+        \item \textit{Phân cụm (Clustering):} Tự động chia tập đối tượng chưa có nhãn thành các cụm có độ tương đồng nội cụm cao.
+        \item \textit{Khai phá luật kết hợp (Association Rule Mining):} Tìm kiếm các mối liên hệ đồng xuất hiện dạng $X \Rightarrow Y$ giữa các mục dữ liệu.
+        \item \textit{Tóm tắt và Mô tả khái niệm (Concept Description \& Summarization):} Rút trích đặc trưng khái quát đại diện cho một nhóm dữ liệu.
+    \end{enumerate}
+\end{itemize}
+
+\subsubsection{Các ứng dụng thực tế của Khai phá dữ liệu (Giải thích chi tiết 4 ứng dụng)}
+\begin{enumerate}
+    \item \textbf{Y sinh học và Hỗ trợ chẩn đoán lâm sàng (\textit{Clinical Decision Support}):}
+    \textit{Giải thích:} Khai phá dữ liệu hồ sơ bệnh án điện tử (huyết áp, nhịp tim, điện tâm đồ, chỉ số sinh hóa máu) bằng các thuật toán K-NN, Na\"ive Bayes và Cây quyết định để sàng lọc sớm bệnh lý tim mạch hoặc tiểu đường, giúp bác sĩ giảm thiểu rủi ro bỏ sót bệnh nhân nặng.
+    \item \textbf{Bán lẻ và Thương mại điện tử (\textit{Market Basket Analysis \& Recommender Systems}):}
+    \textit{Giải thích:} Phân tích hàng triệu hóa đơn siêu thị bằng thuật toán Apriori và FP-Growth để tìm ra các cặp mặt hàng thường được mua cùng nhau (ví dụ: mua bánh mì và bơ thường mua kèm sữa tươi), từ đó tối ưu hóa cách trưng bày kệ hàng và gợi ý sản phẩm mua kèm.
+    \item \textbf{Ngân hàng và Quản trị rủi ro tín dụng (\textit{Credit Scoring \& Fraud Prevention}):}
+    \textit{Giải thích:} Xây dựng cây quyết định phân loại hồ sơ vay vốn thành nhóm ``An toàn'' và ``Rủi ro nợ xấu'' dựa trên lịch sử thu nhập, tài sản đảm bảo; đồng thời dùng phân cụm phát hiện các giao dịch thẻ tín dụng có dấu hiệu bị đánh cắp.
+    \item \textbf{Giáo dục thông minh (\textit{Educational Data Mining}):}
+    \textit{Giải thích:} Phân tích điểm chuyên cần, tần suất truy cập hệ thống LMS và điểm kiểm tra giữa kỳ để cảnh báo sớm những sinh viên có nguy cơ học lực yếu hoặc bỏ học.
+\end{enumerate}
+
+\subsubsection{Vai trò của Khai phá dữ liệu trong nền Công nghiệp 4.0}
+Trong cuộc Cách mạng Công nghiệp 4.0, hệ sinh thái kết nối giữa \textbf{Internet vạn vật (IoT)}, \textbf{Điện toán đám mây (Cloud)} và \textbf{Hệ thống thực--ảo (CPS)} tạo ra sự bùng nổ dữ liệu lớn (\textit{Big Data}). Khai phá dữ liệu giữ vai trò hạt nhân chuyển đổi số:
+\begin{itemize}
+    \item \textbf{Từ dữ liệu cảm biến đến Bảo trì dự đoán (\textit{Predictive Maintenance}):} Phân tích tín hiệu độ rung, nhiệt độ, dòng điện từ cảm biến máy móc công nghiệp để dự báo chính xác thời điểm linh kiện sắp hỏng trước khi dây chuyền bị gián đoạn.
+    \item \textbf{Tự động hóa quản trị thông minh:} Giúp doanh nghiệp chuyển từ mô hình điều hành dựa trên kinh nghiệm chủ quan sang mô hình ra quyết định dựa trên bằng chứng dữ liệu thời gian thực (\textit{Data-Driven Enterprise}).
+    \item \textbf{Cá nhân hóa sản phẩm và dịch vụ:} Cho phép các nền tảng số hiểu sâu hành vi từng cá nhân để tùy biến dịch vụ theo thời gian thực.
+\end{itemize}
+
+\subsubsection{Phân biệt Khai phá dữ liệu với Tìm kiếm thông thường và Ví dụ}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.1cm}|p{5.8cm}|p{5.8cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Tiêu chí đối sánh}} & \textbf{\textcolor{uednavy}{Tìm kiếm thông thường (SQL / Search)}} & \textbf{\textcolor{uednavy}{Khai phá dữ liệu (Data Mining)}} \\ \hline
+\textbf{Bản chất tri thức} & Truy xuất thông tin \textbf{tường minh, đã biết cấu trúc} và đang lưu sẵn trong CSDL. & Phát hiện quy luật, mẫu hình \textbf{ẩn sâu, chưa từng biết trước} từ dữ liệu. \\ \hline
+\textbf{Cơ chế thực hiện} & Dựa trên khớp từ khóa hoặc điều kiện lọc logic (\texttt{SELECT ... WHERE}). & Dựa trên thuật toán học máy, thống kê và tối ưu hóa trên toàn bộ tập dữ liệu. \\ \hline
+\textbf{Dạng kết quả} & Tập các dòng bản ghi hoặc văn bản thỏa mãn điều kiện tìm kiếm. & Hàm phân lớp, cây quyết định, tập luật kết hợp $X \Rightarrow Y$, các tâm cụm. \\ \hline
+\textbf{Ví dụ tại trường Đại học} & \textit{``Tìm danh sách sinh viên lớp 23CNTT2 có điểm trung bình học kỳ dưới 2.0''}. & \textit{``Khám phá quy luật những yếu tố nào trong học kỳ 1 dẫn đến 85\% nguy cơ sinh viên bị cảnh báo học vụ ở năm 3''}. \\ \hline
+\end{tabular}
+\caption{Đối sánh giữa Tìm kiếm thông thường và Khai phá dữ liệu}
+\end{table}
+
+\subsection{Quy trình khai phá dữ liệu}
+
+\subsubsection{Mô hình tổng quan Quy trình Khai phá dữ liệu}
+Quy trình Khai phá dữ liệu chuẩn gồm 5 giai đoạn cốt lõi liên kết chặt chẽ từ kho dữ liệu nguồn tới tri thức đầu ra:
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    pbox/.style={rectangle, rounded corners=5pt, draw=uednavy, fill=uedice, thick, minimum height=1.15cm, text width=2.45cm, align=center, font=\footnotesize\bfseries},
+    arr/.style={-Stealth, line width=1.1pt, draw=uednavy}
+]
+    \node[pbox] (p1) {1. Thu thập \&\\Tích hợp dữ liệu};
+    \node[pbox, right=of p1] (p2) {2. Làm sạch\\dữ liệu};
+    \node[pbox, right=of p2] (p3) {3. Trích chọn \&\\Giảm chiều};
+    \node[pbox, right=of p3] (p4) {4. Khai phá\\dữ liệu};
+    \node[pbox, right=of p4] (p5) {5. Đánh giá \&\\Biểu diễn tri thức};
+
+    \draw[arr] (p1) -- (p2);
+    \draw[arr] (p2) -- (p3);
+    \draw[arr] (p3) -- (p4);
+    \draw[arr] (p4) -- (p5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Nhiệm vụ của mỗi bước và Ví dụ minh họa tại mỗi bước}
+Xét bài toán xuyên suốt: \textbf{Khai phá dữ liệu hồ sơ lâm sàng để hỗ trợ chẩn đoán bệnh tim mạch tại bệnh viện}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.3cm}|p{5.5cm}|p{5.9cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Giai đoạn}} & \textbf{\textcolor{uednavy}{Nhiệm vụ chuyên môn}} & \textbf{\textcolor{uednavy}{Ví dụ minh họa (Bài toán Y tế)}} \\ \hline
+\textbf{1. Thu thập \& Tích hợp dữ liệu} & Hợp nhất dữ liệu từ nhiều nguồn rời rạc về một bảng thống nhất, đồng bộ khóa và lược đồ. & Ghép dữ liệu từ phòng xét nghiệm máu (\texttt{chol, fbs}) với phòng đo điện tâm đồ (\texttt{restecg, oldpeak}) theo mã bệnh nhân. \\ \hline
+\textbf{2. Làm sạch dữ liệu} & Xử lý các giá trị bị khuyết (\textit{missing values}), khử nhiễu (\textit{noise}) và loại bỏ bản ghi mâu thuẫn. & Thay thế các ô bị khuyết (\texttt{?}) ở cột số mạch vành (\texttt{ca}) bằng giá trị trung vị (\textit{median}); loại bỏ dòng nhập sai tuổi âm. \\ \hline
+\textbf{3. Trích chọn \& Biến đổi dữ liệu} & Chuẩn hóa thang đo (\textit{Scaling}), lựa chọn đặc trưng (\textit{Feature Selection}) hoặc giảm chiều (\textit{PCA}). & Chuẩn hóa Z-score cho cột Huyết áp và Cholesterol về trung bình $0$, độ lệch chuẩn $1$; dùng PCA nén 13 biến xuống 2 chiều. \\ \hline
+\textbf{4. Khai phá dữ liệu} & Vận hành các thuật toán học máy/khai phá để trích xuất mô hình phân lớp, cụm hoặc luật kết hợp. & Chạy thuật toán K-NN ($k=5$), Na\"ive Bayes và Cây quyết định C4.5 trên 242 hồ sơ bệnh nhân huấn luyện. \\ \hline
+\textbf{5. Đánh giá mẫu \& Biểu diễn tri thức} & Kiểm định mô hình trên tập kiểm thử độc lập và trực quan hóa kết quả cho chuyên gia. & Lập bảng Confusion Matrix trên 61 ca kiểm thử (đạt Accuracy $86.89\%$), vẽ Scatter Plot và xuất tập luật chẩn đoán. \\ \hline
+\end{tabular}
+\caption{Nhiệm vụ và ví dụ minh họa cụ thể tại từng bước của Quy trình Khai phá dữ liệu}
+\end{table}
+
+\subsubsection{Tiền xử lý dữ liệu: Feature Extraction (Feature Selection \& Feature Reduction) và Thuật toán SVD/PCA}
+
+\textbf{a) Bước tiền xử lý dữ liệu giải quyết những vấn đề gì?}\\
+Dữ liệu thu thập từ thế giới thực thường chứa 4 khuyết tật lớn làm sai lệch thuật toán:
+\begin{enumerate}
+    \item \textit{Tính không đầy đủ (Incompleteness):} Thiếu giá trị ở một số thuộc tính do lỗi ghi nhận.
+    \item \textit{Tính nhiễu và ngoại lai (Noise \& Outliers):} Sai số ngẫu nhiên từ thiết bị đo hoặc điểm dị biệt cực đoan làm lệch tâm cụm K-Means và biên phân lớp K-NN.
+    \item \textit{Tính không đồng nhất thang đo (Unscaled attributes):} Các thuộc tính có biên độ chênh nhau hàng nghìn lần làm khoảng cách Euclid bị chi phối hoàn toàn bởi thuộc tính có trị số lớn.
+    \item \textit{Số chiều quá lớn và dư thừa thông tin (High Dimensionality \& Redundancy):} Khi số lượng thuộc tính $d$ lớn, không gian mẫu trở nên thưa thớt (\textit{Lời nguyền số chiều}), gây bùng nổ chi phí tính toán và làm giảm độ chính xác dự báo.
+\end{enumerate}
+
+Để giải quyết bài toán số chiều cao tại bước tiền xử lý, kỹ thuật \textbf{Trích xuất đặc trưng (\textit{Feature Extraction})} được triển khai qua hai phương pháp:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.0cm}|p{5.8cm}|p{5.9cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Tiêu chí}} & \textbf{\textcolor{uednavy}{Feature Selection (Lựa chọn đặc trưng)}} & \textbf{\textcolor{uednavy}{Feature Reduction (Giảm chiều đặc trưng)}} \\ \hline
+\textbf{Định nghĩa} & Đánh giá và chọn ra một \textbf{tập con gồm $m$ đặc trưng gốc tốt nhất} từ $d$ đặc trưng ban đầu ($m < d$), loại bỏ $d-m$ cột nhiễu/dư thừa. & Ánh xạ toán học toàn bộ $d$ đặc trưng gốc sang một \textbf{không gian tọa độ mới có $k$ chiều thấp hơn} ($k < d$). \\ \hline
+\textbf{Bản chất biến} & Giữ nguyên giá trị và ý nghĩa vật lý của các cột gốc được chọn. & Tạo ra các biến tổng hợp mới là tổ hợp tuyến tính của các biến cũ ($Z = X W_k$). \\ \hline
+\textbf{Kỹ thuật tiêu biểu} & Information Gain, Gini Index, Hệ số tương quan Pearson, Kiểm định $\chi^2$, Quan sát Scatter Plot. & Phân tích thành phần chính (\textbf{PCA}), Phân rã giá trị kỳ dị (\textbf{SVD}), LDA. \\ \hline
+\textbf{Ví dụ minh họa} & Từ 4 thuộc tính gốc của hoa Iris, dùng Scatter Plot chọn giữ lại đúng 2 cột gốc là \texttt{Petal Length} và \texttt{Petal Width}. & Dùng thuật toán PCA tổng hợp cả 4 cột của hoa Iris thành 2 trục mới $\text{PC}_1, \text{PC}_2$ giữ lại $95.81\%$ tổng phương sai. \\ \hline
+\end{tabular}
+\caption{Phân biệt Feature Selection và Feature Reduction kèm ví dụ minh họa}
+\end{table}
+
+\textbf{b) Định nghĩa, Nhiệm vụ và Cơ sở toán học của Thuật toán SVD / PCA:}
+\begin{itemize}
+    \item \textbf{Định nghĩa và Nhiệm vụ của PCA (\textit{Principal Component Analysis}):} PCA là thuật toán giảm số chiều tuyến tính không giám sát có nhiệm vụ tìm một hệ trục tọa độ trực giao mới ($\text{PC}_1, \text{PC}_2, \dots, \text{PC}_k$) sao cho hình chiếu của dữ liệu lên trục thứ nhất $\text{PC}_1$ đạt \textbf{phương sai (lượng thông tin) cực đại}, trục thứ hai $\text{PC}_2$ vuông góc với $\text{PC}_1$ nắm giữ phần phương sai lớn nhất tiếp theo.
+    \item \textbf{Định nghĩa SVD (\textit{Singular Value Decomposition}) và mối liên hệ với PCA:} Với ma trận dữ liệu đã tâm hóa $\tilde{X} \in \mathbb{R}^{n \times d}$, phép phân rã SVD biểu diễn:
+    \[
+        \tilde{X} = U \Sigma V^T
+    \]
+    trong đó $U \in \mathbb{R}^{n \times n}$ và $V \in \mathbb{R}^{d \times d}$ là các ma trận trực giao, còn $\Sigma$ là ma trận đường chéo chứa các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$. Khi đó ma trận hiệp phương sai mẫu của dữ liệu là:
+    \[
+        C = \frac{1}{n-1}\tilde{X}^T \tilde{X} = V \left(\frac{\Sigma^2}{n-1}\right) V^T
+    \]
+    Như vậy, các cột của ma trận $V$ trong SVD chính là các \textbf{vector riêng (các trục thành phần chính của PCA)}, và trị riêng $\lambda_j = \frac{\sigma_j^2}{n-1}$ chính là phương sai của dữ liệu trên trục thành phần chính thứ $j$.
+\end{itemize}
+
+\textbf{c) Ví dụ minh họa tính tay cụ thể giảm chiều dữ liệu từ 2D xuống 1D bằng PCA:}\\
+Xét tập dữ liệu gồm $n = 4$ mẫu trong không gian 2 chiều:
+\[
+    x_1 = (2, 1),\quad x_2 = (4, 3),\quad x_3 = (6, 5),\quad x_4 = (8, 7)
+\]
+\begin{enumerate}
+    \item \textbf{Bước 1 (Tâm hóa dữ liệu):} Vector trung bình $\mu = \left(\frac{2+4+6+8}{4}, \frac{1+3+5+7}{4}\right) = (5, 4)$. Trừ mỗi điểm cho $\mu$:
+    \[
+        \tilde{X} = \begin{bmatrix} -3 & -3 \\ -1 & -1 \\ 1 & 1 \\ 3 & 3 \end{bmatrix}
+    \]
+    \item \textbf{Bước 2 (Tính ma trận hiệp phương sai $C = \frac{1}{n-1}\tilde{X}^T\tilde{X}$):}
+    \[
+        \text{Var}(X_1) = \text{Var}(X_2) = \text{Cov}(X_1, X_2) = \frac{(-3)^2 + (-1)^2 + 1^2 + 3^2}{4-1} = \frac{20}{3} \Longrightarrow C = \begin{bmatrix} 20/3 & 20/3 \\ 20/3 & 20/3 \end{bmatrix}
+    \]
+    \item \textbf{Bước 3 (Tìm trị riêng và vector riêng):}
+    \[
+        \det(C - \lambda I) = \left(\frac{20}{3} - \lambda\right)^2 - \left(\frac{20}{3}\right)^2 = \lambda\left(\lambda - \frac{40}{3}\right) = 0 \Longrightarrow \lambda_1 = \frac{40}{3} \approx 13.33,\quad \lambda_2 = 0
+    \]
+    Vector riêng đơn vị ứng với trị riêng lớn nhất $\lambda_1 = \frac{40}{3}$ là $v_1 = \left[\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right]^T \approx [0.7071, 0.7071]^T$.
+    \item \textbf{Bước 4 (Chiếu dữ liệu từ 2 chiều xuống $k=1$ chiều: $Z = \tilde{X} v_1$):}
+    \[
+        Z = \begin{bmatrix} -3 & -3 \\ -1 & -1 \\ 1 & 1 \\ 3 & 3 \end{bmatrix} \begin{bmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{bmatrix} = \begin{bmatrix} -6/\sqrt{2} \\ -2/\sqrt{2} \\ +2/\sqrt{2} \\ +6/\sqrt{2} \end{bmatrix} \approx \begin{bmatrix} -4.2426 \\ -1.4142 \\ +1.4142 \\ +4.2426 \end{bmatrix}
+    \]
+    $\Longrightarrow$ PCA đã giảm số chiều từ 2D xuống 1D mà vẫn bảo toàn $\frac{\lambda_1}{\lambda_1+\lambda_2} = \mathbf{100\%}$ phương sai của tập dữ liệu!
+\end{enumerate}
+
+\subsubsection{Bản dịch tài liệu FeatureExtraction-Selection-Reduction (Trang 1 -- Trang 6) \& Thực nghiệm Code PCA Bài tập 3.2.1}
+
+\textbf{a) Bản dịch học thuật từ Trang 1 đến Trang 6:}
+\begin{itemize}
+    \item \textbf{Trang 1 --- Biểu diễn Vector Đặc trưng và Sự suy biến trong Không gian Số chiều cao:}
+    Khi mỗi mẫu dữ liệu được mô tả bởi quá nhiều thuộc tính $x \in \mathbb{R}^d$, mật độ mẫu giảm theo hàm mũ. Khoảng cách Euclid giữa các điểm mất dần tính phân biệt, khiến các bộ phân lớp dễ học nhầm nhiễu ngẫu nhiên (\textit{Overfitting}). Do đó, giảm số chiều là bước tiền xử lý thiết yếu.
+    \item \textbf{Trang 2 --- Hai hướng tiếp cận Giảm chiều dữ liệu (Selection vs. Reduction):}
+    \textit{Lựa chọn đặc trưng (Feature Selection)} giữ lại tập con $m < d$ biến gốc tốt nhất thông qua bộ lọc thống kê (\textit{Filter}), bộ bao bọc (\textit{Wrapper}) hoặc nhúng trong mô hình (\textit{Embedded}). Trong khi đó, \textit{Giảm chiều đặc trưng (Feature Reduction)} tìm phép chiếu $z = W^T x$ sang không gian mới $k < d$ chiều.
+    \item \textbf{Trang 3 --- Thiết lập bài toán cực đại hóa phương sai của PCA:}
+    Gọi $C = \frac{1}{n-1}\sum_{i=1}^n x_i x_i^T$ là ma trận hiệp phương sai của dữ liệu đã tâm hóa. Để hình chiếu $z_1 = w_1^T x$ có phương sai $w_1^T C w_1$ lớn nhất với điều kiện chuẩn hóa $w_1^T w_1 = 1$, phép nhân tử Lagrange dẫn tới hệ phương trình vector riêng $C w_1 = \lambda_1 w_1$.
+    \item \textbf{Trang 4 --- Hệ trục trực giao và Tỷ lệ phương sai tích lũy:}
+    Các trục thành phần chính $w_1, w_2, \dots, w_k$ đôi một vuông góc với nhau, ứng với $k$ trị riêng lớn nhất $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_k$. Tỷ lệ thông tin giữ lại của $k$ thành phần chính đầu tiên là $\sum_{j=1}^k \lambda_j / \sum_{m=1}^d \lambda_m$.
+    \item \textbf{Trang 5 --- Thuật toán PCA dựa trên Phân rã Giá trị Kỳ dị (SVD):}
+    Thay vì tính trực tiếp $C = \frac{1}{n-1}X^T X$, việc phân rã $X = U \Sigma V^T$ cho phép trích xuất trực tiếp ma trận trục chính $V_k$ và tọa độ giảm chiều $Z_k = X V_k$ với độ ổn định số học vượt trội.
+    \item \textbf{Trang 6 --- Bài tập 3.2.1 (Minh họa PCA bằng ngôn ngữ Python):}
+    Thực hiện chuẩn hóa tập dữ liệu thực bằng \texttt{StandardScaler}, áp dụng \texttt{PCA(n\_components=2)} để nén xuống 2 thành phần chính, xuất vector thành phần, tỷ lệ phương sai giải thích và vẽ đồ thị phân tán 2D.
+\end{itemize}
+
+\textbf{b) Mã nguồn Python và Kết quả chạy Bài tập 3.2.1:}
+
+\begin{lstlisting}[language=Python, caption={Chương trình Python thực thi PCA cho Bài tập 3.2.1}]
+import numpy as np
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+def run_pca_exercise_3_2_1():
+    dataset = load_iris()
+    X_raw = dataset.data
+    y_label = dataset.target
+
+    X_std = StandardScaler().fit_transform(X_raw)
+
+    pca_model = PCA(n_components=2)
+    X_reduced = pca_model.fit_transform(X_std)
+
+    df_pca = pd.DataFrame(X_reduced, columns=['PC1', 'PC2'])
+    df_pca['Species'] = [dataset.target_names[i] for i in y_label]
+
+    print("1. Ma tran vector rieng (Loadings):\n", np.round(pca_model.components_, 4))
+    print("2. Phuong sai tren tung truc (Eigenvalues):", np.round(pca_model.explained_variance_, 4))
+    print("3. Ty le phuong sai giu lai (%):", np.round(pca_model.explained_variance_ratio_ * 100, 2))
+    print("4. Tong phuong sai bao toan 2D:", round(sum(pca_model.explained_variance_ratio_) * 100, 2), "%")
+    print("5. 5 dong du lieu dau tien sau khi giam chieu PCA:\n", df_pca.head())
+
+if __name__ == "__main__":
+    run_pca_exercise_3_2_1()
+\end{lstlisting}
+
+\textbf{Show dữ liệu và kết quả xuất ra từ chương trình Bài tập 3.2.1:}
+\begin{itemize}
+    \item \textbf{Phương sai (Trị riêng):} $\lambda_1 = \mathbf{2.9381}$ (chiếm $\mathbf{72.96\%}$),\quad $\lambda_2 = \mathbf{0.9202}$ (chiếm $\mathbf{22.85\%}$).
+    \item \textbf{Tổng phương sai tích lũy giữ lại bởi 2 thành phần chính:} $\mathbf{95.81\%}$ (giảm $50\%$ số chiều nhưng bảo toàn gần như trọn vẹn cấu trúc thông tin của 4 thuộc tính ban đầu).
+    \item \textbf{5 dòng dữ liệu đầu tiên sau khi chiếu xuống không gian 2 chiều $(\text{PC}_1, \text{PC}_2)$:}
+    \begin{center}
+    \small
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \rowcolor{uedice} \textbf{Mẫu} & \textbf{Thành phần chính 1 ($\text{PC}_1$)} & \textbf{Thành phần chính 2 ($\text{PC}_2$)} & \textbf{Nhãn loài hoa} \\ \hline
+    1 & $-2.2647$ & $+0.4800$ & \texttt{setosa} \\ \hline
+    2 & $-2.0810$ & $-0.6741$ & \texttt{setosa} \\ \hline
+    3 & $-2.3642$ & $-0.3419$ & \texttt{setosa} \\ \hline
+    4 & $-2.2994$ & $-0.5974$ & \texttt{setosa} \\ \hline
+    5 & $-2.3898$ & $+0.6468$ & \texttt{setosa} \\ \hline
+    \end{tabular}
+    \end{center}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{pca_3_2_1_visualization.png}
+    \caption{Trực quan hóa dữ liệu Bài tập 3.2.1 sau khi giảm chiều bằng PCA 2D và biểu đồ Scree Plot}
+\end{figure}
+
+\subsection{Kho dữ liệu (Data Warehouse)}
+
+\subsubsection{Khái niệm Kho dữ liệu}
+Theo định nghĩa kinh điển của W. H. Inmon: \textbf{Kho dữ liệu (\textit{Data Warehouse})} là một kho lưu trữ dữ liệu có tính \textbf{hướng chủ đề} (\textit{subject-oriented}), \textbf{được tích hợp} (\textit{integrated}), \textbf{gắn với yếu tố thời gian} (\textit{time-variant}) và \textbf{bất biến / không sửa đổi trực tiếp} (\textit{non-volatile}), được xây dựng chuyên biệt để hỗ trợ quá trình phân tích và ra quyết định của nhà quản lý.
+
+\subsubsection{Phân biệt Kho dữ liệu với Cơ sở dữ liệu tác nghiệp và Ví dụ}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.0cm}|p{5.8cm}|p{5.9cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Tiêu chí}} & \textbf{\textcolor{uednavy}{CSDL Tác nghiệp (Operational DB)}} & \textbf{\textcolor{uednavy}{Kho dữ liệu (Data Warehouse)}} \\ \hline
+\textbf{Mục tiêu phục vụ} & Vận hành nghiệp vụ thường nhật (đặt hàng, thanh toán, đăng ký tín chỉ). & Phân tích chiến lược, báo cáo tổng hợp đa chiều và khai phá dữ liệu. \\ \hline
+\textbf{Đặc trưng dữ liệu} & Dữ liệu hiện tại (\textit{current}), chi tiết đến từng giao dịch lẻ, cập nhật liên tục. & Dữ liệu lịch sử dài hạn (5--10 năm), đã được làm sạch và tổng hợp theo kỳ. \\ \hline
+\textbf{Mô hình thiết kế} & Mô hình quan hệ chuẩn hóa 3NF (tránh trùng lặp khi \texttt{INSERT/UPDATE}). & Mô hình đa chiều phi chuẩn hóa (Star, Snowflake, Fact Constellation). \\ \hline
+\textbf{Ví dụ thực tế} & CSDL quản lý khám chữa bệnh hàng ngày tại quầy tiếp đón bệnh viện. & Kho dữ liệu Y tế tổng hợp tỷ lệ mắc bệnh tim theo Độ tuổi, Khu vực và Năm trong suốt 10 năm qua. \\ \hline
+\end{tabular}
+\caption{Phân biệt Cơ sở dữ liệu tác nghiệp và Kho dữ liệu}
+\end{table}
+
+\subsubsection{Các đặc tính của Kho dữ liệu}
+\begin{enumerate}
+    \item \textbf{Tính hướng chủ đề (\textit{Subject-Oriented}):} Tổ chức dữ liệu xoay quanh các thực thể phân tích trọng tâm (như \textit{Khách hàng, Sản phẩm, Doanh số, Bệnh nhân}) thay vì xoay quanh quy trình nhập liệu.
+    \item \textbf{Tính tích hợp (\textit{Integrated}):} Dữ liệu thu gom từ nhiều nguồn khác nhau được chuẩn hóa thống nhất về định dạng ngày tháng, đơn vị tiền tệ và mã phân loại.
+    \item \textbf{Tính biến thiên theo thời gian (\textit{Time-Variant}):} Mỗi bản ghi trong Kho dữ liệu luôn gắn với một mốc thời gian (\texttt{Time\_Key}) để theo dõi sự thay đổi theo chuỗi lịch sử.
+    \item \textbf{Tính bất biến (\textit{Non-Volatile}):} Dữ liệu đã nạp vào kho không bị chỉnh sửa hay xóa đơn lẻ; kho chỉ thực hiện hai tác vụ là \textit{Nạp định kỳ (Periodic Load)} và \textit{Truy vấn đọc (Analytical Query)}.
+\end{enumerate}
+
+\subsubsection{Khái niệm OLAP và Phân biệt OLTP với OLAP}
+\begin{itemize}
+    \item \textbf{Khái niệm OLAP (\textit{Online Analytical Processing}):} Là công nghệ xử lý phân tích trực tuyến cho phép người dùng khai thác khối dữ liệu đa chiều (\textit{Multidimensional Data Cube}) thông qua các phép toán: \textbf{Roll-up} (gộp dữ liệu lên cấp cao hơn: Ngày $\to$ Quý $\to$ Năm), \textbf{Drill-down} (phân rã xuống cấp chi tiết hơn), \textbf{Slice \& Dice} (cắt lát khối dữ liệu theo điều kiện) và \textbf{Pivot} (xoay trục bảng chéo).
+    \item \textbf{Phân biệt OLTP và OLAP kèm ví dụ:}
+    \begin{itemize}
+        \item \textbf{OLTP (\textit{Online Transaction Processing}):} Xử lý giao dịch tác nghiệp ngắn, số lượng người dùng đồng thời rất lớn, mỗi truy vấn chỉ chạm tới vài bản ghi và yêu cầu tính toàn vẹn ACID tuyệt đối. \textit{Ví dụ:} Giao dịch chuyển khoản 500.000đ trên ứng dụng Mobile Banking.
+        \item \textbf{OLAP (\textit{Online Analytical Processing}):} Xử lý truy vấn phân tích phức tạp trên hàng triệu bản ghi lịch sử của Kho dữ liệu để tính các chỉ số tổng hợp (\texttt{SUM, AVG, COUNT}). \textit{Ví dụ:} Phân tích tổng dư nợ tín dụng theo từng Nhóm ngành nghề và Chi nhánh ngân hàng trong giai đoạn 2021--2026.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Kiến trúc của Kho dữ liệu}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    box/.style={rectangle, rounded corners=4pt, draw=uednavy, fill=uedice, thick, minimum height=1.0cm, text width=2.7cm, align=center, font=\footnotesize\bfseries},
+    arr/.style={-Stealth, thick, draw=uednavy}
+]
+    \node[box] (src) {1. Nguồn dữ liệu\\(OLTP, ERP, CSV)};
+    \node[box, right=of src] (etl) {2. Tầng ETL\\(Trích - Đổi - Nạp)};
+    \node[box, right=of etl] (edw) {3. Kho dữ liệu\\Trung tâm \& Metadata};
+    \node[box, right=of edw] (dm) {4. Data Marts\\\& Máy chủ OLAP};
+    \node[box, right=of dm] (bi) {5. Báo cáo BI \&\\Khai phá dữ liệu};
+
+    \draw[arr] (src) -- (etl);
+    \draw[arr] (etl) -- (edw);
+    \draw[arr] (edw) -- (dm);
+    \draw[arr] (dm) -- (bi);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Quy trình xây dựng Kho dữ liệu}
+Quy trình xây dựng Kho dữ liệu gồm 6 bước:
+(1) \textit{Phân tích yêu cầu nghiệp vụ và xác định các chỉ số đo lường (Measures)};
+(2) \textit{Thiết kế mô hình đa chiều (xác định bảng Fact, các bảng Dimension và độ mịn dữ liệu --- Granularity)};
+(3) \textit{Xây dựng luồng tích hợp ETL (Extract -- Transform -- Load)};
+(4) \textit{Thiết lập cơ sở dữ liệu vật lý, chỉ mục và phân vùng lưu trữ};
+(5) \textit{Xây dựng các khối OLAP Cubes và tích hợp công cụ BI / Data Mining};
+(6) \textit{Kiểm thử đối soát dữ liệu, vận hành và bảo trì định kỳ}.
+
+\subsubsection{Mô hình hóa Kho dữ liệu: Sơ đồ Ngôi sao, Bông tuyết và Chòm sao}
+Mô hình hóa Kho dữ liệu tổ chức dữ liệu xoay quanh \textbf{Bảng Sự kiện (\textit{Fact Table})} chứa các khóa ngoại cùng các chỉ số định lượng, và các \textbf{Bảng Chiều (\textit{Dimension Tables})} chứa thông tin mô tả ngữ cảnh:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{2.9cm}|p{3.8cm}|p{3.9cm}|p{4.0cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Đặc điểm}} & \textbf{\textcolor{uednavy}{Sơ đồ Ngôi sao (Star Schema)}} & \textbf{\textcolor{uednavy}{Sơ đồ Bông tuyết (Snowflake Schema)}} & \textbf{\textcolor{uednavy}{Sơ đồ Chòm sao (Fact Constellation)}} \\ \hline
+\textbf{Cấu trúc bảng Fact} & Có duy nhất \textbf{1 bảng Fact} ở trung tâm. & Có duy nhất \textbf{1 bảng Fact} ở trung tâm. & Có \textbf{nhiều bảng Fact} ($\ge 2$) cùng tồn tại. \\ \hline
+\textbf{Cấu trúc bảng Dimension} & Kết nối trực tiếp 1 cấp; bảng chiều \textbf{phi chuẩn hóa} (gộp phân cấp vào 1 bảng). & Bảng chiều được \textbf{chuẩn hóa}, tách thành nhiều bảng nhánh đa cấp. & Nhiều bảng Fact \textbf{dùng chung} các bảng chiều (\textit{Conformed Dimensions}). \\ \hline
+\textbf{Hiệu năng \& Lưu trữ} & Truy vấn nhanh nhất (ít phép \texttt{JOIN}), nhưng tốn bộ nhớ ở bảng chiều. & Tiết kiệm bộ nhớ lưu trữ, nhưng truy vấn chậm hơn do phải \texttt{JOIN} nhiều cấp. & Mô hình hóa được toàn doanh nghiệp với nhiều quy trình liên thông. \\ \hline
+\textbf{Ví dụ minh họa} & \texttt{Fact\_KhamBenh} nối trực tiếp với \texttt{Dim\_BenhNhan}, \texttt{Dim\_BacSi}, \texttt{Dim\_ThoiGian}, \texttt{Dim\_Khoa}. & Từ sơ đồ trên, tách bảng \texttt{Dim\_BenhNhan} thành \texttt{Dim\_PhuongXa} $\to$ \texttt{Dim\_TinhThanh}. & Hai bảng \texttt{Fact\_KhamBenh} và \texttt{Fact\_CapThuoc} cùng dùng chung \texttt{Dim\_BenhNhan} và \texttt{Dim\_ThoiGian}. \\ \hline
+\end{tabular}
+\caption{Phân biệt Sơ đồ Ngôi sao, Sơ đồ Bông tuyết và Sơ đồ Chòm sao}
+\end{table}
+
+\subsection{Học máy (Machine Learning)}
+
+\subsubsection{Khái niệm học máy}
+Theo định nghĩa của Tom Mitchell (1997): \textit{``Một chương trình máy tính được gọi là học từ kinh nghiệm $E$ (\textit{Experience}) đối với một lớp các nhiệm vụ $T$ (\textit{Task}) và thước đo hiệu năng $P$ (\textit{Performance}), nếu hiệu năng của nó tại các nhiệm vụ trong $T$, được đo bởi $P$, cải thiện dần theo kinh nghiệm $E$.''}
+
+\subsubsection{Các cơ chế học máy: Định nghĩa và Làm rõ từng cơ chế}
+\begin{enumerate}
+    \item \textbf{Học có giám sát (\textit{Supervised Learning}):}
+    Thuật toán được cung cấp tập huấn luyện gồm các cặp đầu vào--đầu ra đã biết trước nhãn chuẩn $\{(x_i, y_i)\}_{i=1}^N$. Mô hình tối ưu hóa hàm mục tiêu để học ánh xạ $f(x) \approx y$ nhằm dự đoán nhãn cho dữ liệu mới (gồm bài toán \textit{Phân lớp} khi $y$ rời rạc và \textit{Hồi quy} khi $y$ liên tục).
+    \item \textbf{Học không giám sát (\textit{Unsupervised Learning}):}
+    Tập dữ liệu đầu vào $\{x_i\}_{i=1}^N$ hoàn toàn không có nhãn $y_i$. Thuật toán tự khảo sát độ đo khoảng cách hoặc mật độ để tìm cấu trúc tiềm ẩn (gồm bài toán \textit{Phân cụm K-Means}, \textit{Luật kết hợp Apriori/FP-Growth}, \textit{Giảm chiều PCA}).
+    \item \textbf{Học bán giám sát (\textit{Semi-Supervised Learning}):}
+    Tận dụng đồng thời một tập nhỏ dữ liệu có nhãn và một tập rất lớn dữ liệu chưa gán nhãn để xây dựng bộ phân lớp chính xác hơn, giúp tiết kiệm chi phí thuê chuyên gia gán nhãn.
+    \item \textbf{Học tăng cường (\textit{Reinforcement Learning}):}
+    Tác tử (\textit{Agent}) tự học chính sách hành động $\pi(a \mid s)$ thông qua việc tương tác liên tục với môi trường, nhận tín hiệu thưởng (\textit{Reward}) hoặc phạt (\textit{Penalty}) để cực đại hóa tổng phần thưởng tích lũy dài hạn.
+\end{enumerate}
+
+\subsubsection{Sự liên hệ của Học máy với Khai phá dữ liệu}
+Khai phá dữ liệu và Học máy có mối quan hệ cộng sinh chặt chẽ: Khai phá dữ liệu đặt ra bài toán khám phá tri thức từ các kho dữ liệu lớn, còn Học máy cung cấp hệ thống mô hình toán học và thuật toán huấn luyện để trích xuất tri thức đó. Ngược lại, quy trình làm sạch, tích hợp Kho dữ liệu và tiền xử lý của Khai phá dữ liệu cung cấp nguyên liệu đầu vào chất lượng cao cho thuật toán Học máy.
+
+\subsubsection{Ứng dụng của Học máy}
+Ứng dụng trong: Chẩn đoán hình ảnh y khoa và dự báo dịch bệnh; Nhận dạng giọng nói, dịch tự động và mô hình ngôn ngữ lớn (NLP/LLM); Xe tự hành và thị giác máy tính; Hệ thống chấm điểm tín dụng và giao dịch định lượng tài chính.
+
+\subsection{Phân lớp (Classification)}
+
+\subsubsection{Khái niệm và Mục đích của Phân lớp}
+\textbf{Phân lớp (\textit{Classification})} là bài toán học có giám sát nhằm xây dựng một hàm phân loại (\textit{Classifier}) $f: \mathcal{X} \to \mathcal{C}$ từ tập dữ liệu huấn luyện đã biết nhãn, sao cho hàm $f$ có khả năng gán chính xác mỗi mẫu dữ liệu mới vào một trong các nhãn lớp rời rạc $\mathcal{C} = \{c_1, c_2, \dots, c_m\}$. Mục đích của Phân lớp là vừa trích xuất quy luật phân biệt giữa các nhóm đối tượng, vừa tự động hóa việc dự đoán nhãn cho các mẫu phát sinh trong tương lai.
+
+\subsubsection{Giải thích rõ các thuật ngữ liên quan tới bài toán Phân lớp}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.9cm}|p{10.8cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Thuật ngữ}} & \textbf{\textcolor{uednavy}{Giải thích bản chất và Ví dụ}} \\ \hline
+\textbf{Instance / Sample} & Một mẫu quan sát hoặc một bản ghi đơn lẻ trong tập dữ liệu, được biểu diễn bởi vector đặc trưng $x_i = (x_{i1}, x_{i2}, \dots, x_{id})$ (ví dụ: hồ sơ khám của 1 bệnh nhân). \\ \hline
+\textbf{Label} & Nhãn phân loại đầu ra $y_i \in \mathcal{C}$ biểu thị lớp mà mẫu đó thuộc về (ví dụ: \texttt{Bệnh tim = 1} hoặc \texttt{Khỏe mạnh = 0}). \\ \hline
+\textbf{Ground truth} & Nhãn thực tế chuẩn xác ngoài đời thực (được xác nhận bởi chuyên gia hoặc thực nghiệm), dùng làm đáp án gốc để huấn luyện và chấm điểm mô hình. \\ \hline
+\textbf{Training dataset} & Tập dữ liệu huấn luyện (thường chiếm $70\%\text{--}80\%$ tổng số mẫu) đã có sẵn nhãn \textit{Ground truth}, được đưa vào thuật toán để xây dựng mô hình phân lớp. \\ \hline
+\textbf{Testing dataset} & Tập dữ liệu kiểm thử độc lập (chiếm $20\%\text{--}30\%$), không tham gia vào quá trình học, dùng để đo lường khả năng tổng quát hóa của mô hình. \\ \hline
+\textbf{Feature extraction} & Quá trình tổng quát biến đổi dữ liệu thô ban đầu thành các đặc trưng số học có ý nghĩa phân tách lớp cao. \\ \hline
+\textbf{Feature Selection} & Lựa chọn một tập con các thuộc tính gốc giàu thông tin nhất và loại bỏ các thuộc tính nhiễu hoặc dư thừa. \\ \hline
+\textbf{Feature Reduction} & Nén không gian nhiều thuộc tính xuống không gian ít chiều hơn bằng phép chiếu toán học (điển hình là PCA, SVD). \\ \hline
+\end{tabular}
+\caption{Giải thích 8 thuật ngữ cốt lõi của bài toán Phân lớp}
+\end{table}
+
+\subsubsection{Quy trình Phân lớp: Mô hình và Các bước thực hiện}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.9cm,
+    blk/.style={rectangle, rounded corners=4pt, draw=uednavy, fill=uedice, thick, minimum height=0.95cm, text width=3.1cm, align=center, font=\footnotesize\bfseries},
+    mdl/.style={ellipse, draw=uedred, fill=red!10, thick, minimum height=1.0cm, text width=2.8cm, align=center, font=\footnotesize\bfseries},
+    arr/.style={-Stealth, thick, draw=uednavy}
+]
+    \node[blk] (tr) {Tập Huấn luyện\\(Training Set 80\%)};
+    \node[blk, right=of tr] (pre1) {Tiền xử lý \&\\Trích chọn đặc trưng};
+    \node[blk, right=of pre1] (alg) {Thuật toán Học\\(K-NN, Bayes, ID3)};
+    \node[mdl, below=0.8cm of alg] (clf) {Mô hình Phân lớp\\(Trained Classifier)};
+    \node[blk, left=of clf] (pre2) {Chuẩn hóa đồng nhất\\trên mẫu kiểm thử};
+    \node[blk, left=of pre2] (te) {Tập Kiểm thử (20\%)\\hoặc Mẫu mới};
+    \node[blk, below=0.7cm of clf] (out) {Nhãn dự đoán $\hat{y}$ \&\\Confusion Matrix};
+
+    \draw[arr] (tr) -- (pre1);
+    \draw[arr] (pre1) -- (alg);
+    \draw[arr] (alg) -- (clf);
+    \draw[arr] (te) -- (pre2);
+    \draw[arr] (pre2) -- (clf);
+    \draw[arr] (clf) -- (out);
+\end{tikzpicture}
+\end{center}
+
+Quy trình phân lớp trải qua 2 pha (5 bước):
+\begin{itemize}
+    \item \textbf{Pha 1 --- Huấn luyện mô hình (\textit{Training Phase}):} (1) Chia dữ liệu có nhãn thành \texttt{Training dataset} và \texttt{Testing dataset}; (2) Tiền xử lý, chuẩn hóa và trích chọn đặc trưng trên tập huấn luyện; (3) Áp dụng thuật toán học máy để sinh ra mô hình phân lớp.
+    \item \textbf{Pha 2 --- Kiểm thử và Dự đoán (\textit{Testing \& Deployment Phase}):} (4) Đưa \texttt{Testing dataset} qua cùng bộ tiền xử lý vào mô hình để lấy nhãn dự đoán $\hat{y}$; (5) Đối chiếu $\hat{y}$ với \textit{Ground truth} $y$ bằng Confusion Matrix để đánh giá hiệu năng trước khi áp dụng thực tế.
+\end{itemize}
+
+\subsubsection{Ví dụ bài toán Phân lớp thực tế và Mô hình tổng quan}
+\begin{itemize}
+    \item \textbf{5.1. Mô tả bài toán:} Xây dựng hệ thống cảnh báo học vụ sớm cho sinh viên ngành Công nghệ thông tin dựa trên hồ sơ học tập học kỳ 1.
+    \item \textbf{5.2. Mô tả dữ liệu:} Tập dữ liệu gồm hồ sơ của các khóa trước với 4 thuộc tính đầu vào: \textit{Tỷ lệ chuyên cần (\% số buổi đi học)}, \textit{Số giờ tự học trung bình/tuần}, \textit{Điểm bài tập thực hành}, \textit{Điểm thi giữa kỳ}; và cột nhãn mục tiêu (\textit{Label / Ground truth}) gồm 2 lớp: \texttt{Dat} (Hoàn thành tốt học phần) và \texttt{CanhBao} (Nguy cơ rớt môn).
+    \item \textbf{5.3. Nhiệm vụ của bài toán phân lớp:} Học quy luật từ hồ sơ sinh viên các khóa trước để khi có dữ liệu giữa kỳ của một sinh viên mới, mô hình tự động dự đoán sinh viên đó thuộc lớp \texttt{Dat} hay \texttt{CanhBao} để giảng viên cố vấn hỗ trợ kịp thời.
+\end{itemize}
+
+\subsection{Thuật toán K-NN (K-Nearest Neighbors)}
+
+\subsubsection{Khái niệm và Ý tưởng}
+\textbf{K-NN (\textit{K-Nearest Neighbors --- K láng giềng gần nhất})} là thuật toán phân lớp phi tham số thuộc nhóm \textbf{Học lười (\textit{Lazy / Instance-based Learning})}. Thuật toán không xây dựng hàm phân lớp cố định trước trong giai đoạn huấn luyện mà lưu trữ toàn bộ các mẫu huấn luyện trong bộ nhớ.
+
+\textbf{Ý tưởng cốt lõi:} Một mẫu mới chưa biết nhãn $x_q$ sẽ được phân loại dựa trên nhãn của $k$ mẫu huấn luyện có vị trí hình học gần nó nhất trong không gian đặc trưng. Khoảng cách thông dụng nhất là \textbf{khoảng cách Euclid} giữa hai vector $x_q$ và $x_i$ trong không gian $d$ chiều:
+\[
+    d(x_q, x_i) = \sqrt{\sum_{j=1}^{d} \left(x_{qj} - x_{ij}\right)^2}
+\]
+
+\subsubsection{Quy trình thực hiện Phân lớp dựa trên thuật toán K-NN}
+\begin{enumerate}
+    \item \textbf{Bước 1 (Thiết lập tham số):} Chọn số láng giềng $k$ (thường chọn số nguyên dương lẻ $k \in \{1, 3, 5, \dots\}$) và chuẩn hóa dữ liệu nếu các thuộc tính khác thang đo.
+    \item \textbf{Bước 2 (Tính khoảng cách):} Tính khoảng cách Euclid $d(x_q, x_i)$ từ mẫu cần phân lớp $x_q$ đến toàn bộ $N$ mẫu $x_i$ trong tập huấn luyện.
+    \item \textbf{Bước 3 (Xác định tập $k$ láng giềng):} Sắp xếp các khoảng cách theo thứ tự từ nhỏ đến lớn và trích ra tập $\mathcal{N}_k(x_q)$ gồm $k$ mẫu có khoảng cách bé nhất.
+    \item \textbf{Bước 4 (Bỏ phiếu đa số --- Majority Vote):} Đếm số lượng mẫu thuộc từng lớp trong $\mathcal{N}_k(x_q)$ và gán cho $x_q$ nhãn lớp chiếm đa số:
+    \[
+        \hat{y}_q = \arg\max_{c \in \mathcal{C}} \sum_{x_i \in \mathcal{N}_k(x_q)} \mathbb{I}(y_i = c)
+    \]
+\end{enumerate}
+
+\subsubsection{Mã giả thuật toán K-NN (Pseudocode)}
+\begin{lstlisting}[caption={Mã giả thuật toán phân lớp K-NN}]
+PROCEDURE Classify_KNN(TrainSet D, QuerySample x_q, Integer k)
+INPUT:
+    D = {(x_1, y_1), (x_2, y_2), ..., (x_N, y_N)} : Tap mau huan luyen
+    x_q = (x_q1, x_q2, ..., x_qd)                 : Mau moi can phan lop
+    k                                             : So lang gieng gan nhat
+OUTPUT:
+    predicted_class                               : Nhan lop du doan cho x_q
+
+BEGIN
+    1. DistArray <- []
+    2. FOR i = 1 TO N DO
+           dist_i <- SQRT( SUM_{j=1..d} (x_qj - x_ij)^2 )
+           APPEND (dist_i, y_i) TO DistArray
+       END FOR
+    3. SORT DistArray BY dist_i IN ASCENDING ORDER
+    4. NearestK <- FIRST k ELEMENTS OF DistArray
+    5. ClassVotes <- COUNT frequency of each label y_i IN NearestK
+    6. predicted_class <- ARGMAX_{c} (ClassVotes[c])
+    7. RETURN predicted_class
+END PROCEDURE
+\end{lstlisting}
+
+\subsubsection{Ví dụ minh họa tính tay từng bước}
+\begin{itemize}
+    \item \textbf{4.1. Mô tả bài toán:} Dự đoán kết quả học phần (\texttt{Dat} hoặc \texttt{Truot}) cho một sinh viên mới dựa trên 2 chỉ số: $X_1$ (\textit{Số giờ tự học/tuần}) và $X_2$ (\textit{Điểm chuyên cần trên thang 10}).
+    \item \textbf{4.2. Mô tả dữ liệu:} Tập huấn luyện gồm 6 sinh viên đã biết kết quả và 1 sinh viên mới $S_{\text{new}} = (5,\ 6)$ cần dự đoán với $k = 3$:
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{|c|c|c|c|l|c|}
+\hline
+\rowcolor{uedice} \textbf{Mã SV} & \textbf{Giờ học ($X_1$)} & \textbf{Chuyên cần ($X_2$)} & \textbf{Nhãn lớp} & \textbf{Khoảng cách Euclid tới $S_{\text{new}}(5, 6)$} & \textbf{Hạng} \\ \hline
+SV1 & 2 & 4 & \texttt{Truot} & $\sqrt{(2-5)^2 + (4-6)^2} = \sqrt{13} \approx 3.61$ & 5 \\ \hline
+SV2 & 3 & 5 & \texttt{Truot} & $\sqrt{(3-5)^2 + (5-6)^2} = \sqrt{5} \approx \mathbf{2.24}$ & \textbf{3} \\ \hline
+SV3 & 4 & 3 & \texttt{Truot} & $\sqrt{(4-5)^2 + (3-6)^2} = \sqrt{10} \approx 3.16$ & 4 \\ \hline
+SV4 & 6 & 6 & \texttt{Dat} & $\sqrt{(6-5)^2 + (6-6)^2} = \sqrt{1} = \mathbf{1.00}$ & \textbf{1} \\ \hline
+SV5 & 6 & 8 & \texttt{Dat} & $\sqrt{(6-5)^2 + (8-6)^2} = \sqrt{5} \approx \mathbf{2.24}$ & \textbf{2} \\ \hline
+SV6 & 8 & 9 & \texttt{Dat} & $\sqrt{(8-5)^2 + (9-6)^2} = \sqrt{18} \approx 4.24$ & 6 \\ \hline
+\end{tabular}
+\caption{Bảng tính khoảng cách Euclid và xếp hạng cho bài toán minh họa K-NN}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{4.3. Kết quả, Phân tích và Kết luận:} Với $k = 3$, ba láng giềng gần $S_{\text{new}}(5, 6)$ nhất là \textbf{SV4} ($d = 1.00$, nhãn \texttt{Dat}), \textbf{SV5} ($d = 2.24$, nhãn \texttt{Dat}) và \textbf{SV2} ($d = 2.24$, nhãn \texttt{Truot}). Kết quả bỏ phiếu: lớp \texttt{Dat} nhận $2$ phiếu, lớp \texttt{Truot} nhận $1$ phiếu $\Longrightarrow$ Sinh viên mới $S_{\text{new}}(5, 6)$ được phân vào lớp \textbf{\texttt{Dat}}.
+\end{itemize}
+
+\subsubsection{Viết chương trình (Source code) cho bài toán minh họa}
+\begin{lstlisting}[language=Python, caption={Mã nguồn Python cài đặt bộ phân lớp K-NN theo hướng đối tượng}]
+import math
+from collections import Counter
+
+class SimpleKNNClassifier:
+    def __init__(self, k=3):
+        self.k = k
+        self.train_samples = []
+
+    def fit(self, X_data, y_labels):
+        self.train_samples = list(zip(X_data, y_labels))
+
+    @staticmethod
+    def euclidean_dist(vec_a, vec_b):
+        return math.sqrt(sum((a - b) ** 2 for a, b in zip(vec_a, vec_b)))
+
+    def predict_one(self, query_pt):
+        ranked = sorted(
+            [(self.euclidean_dist(x, query_pt), label) for x, label in self.train_samples],
+            key=lambda item: item[0]
+        )
+        top_k_labels = [label for _, label in ranked[:self.k]]
+        vote_counts = Counter(top_k_labels)
+        return vote_counts.most_common(1)[0][0], vote_counts
+
+if __name__ == "__main__":
+    X_train = [(2, 4), (3, 5), (4, 3), (6, 6), (6, 8), (8, 9)]
+    y_train = ["Truot", "Truot", "Truot", "Dat", "Dat", "Dat"]
+
+    knn = SimpleKNNClassifier(k=3)
+    knn.fit(X_train, y_train)
+    pred, votes = knn.predict_one((5, 6))
+    print(f"Ket qua bau chon k=3: {dict(votes)} => Du doan: {pred}")
+\end{lstlisting}
+
+\subsubsection{Ưu và Nhược điểm của thuật toán K-NN}
+\begin{itemize}
+    \item \textbf{Ưu điểm:} (1) Nguyên lý trực quan, không cần giả định về phân phối xác suất của dữ liệu (\textit{Non-parametric}); (2) Không tốn thời gian huấn luyện mô hình (\textit{Zero training time}), dễ dàng bổ sung mẫu mới; (3) Biểu diễn tự nhiên các ranh giới phân lớp phi tuyến phức tạp.
+    \item \textbf{Nhược điểm:} (1) Chi phí tính toán ở pha dự đoán cao ($O(N \cdot d)$) và tốn bộ nhớ lưu toàn bộ dữ liệu; (2) Nhạy cảm với điểm nhiễu và sự chênh lệch đơn vị đo giữa các thuộc tính (bắt buộc phải chuẩn hóa trước); (3) Suy giảm hiệu năng khi số chiều dữ liệu $d$ quá lớn.
+\end{itemize}
+
+\subsubsection{Ứng dụng thực tế: Nghiên cứu K-NN trong Chẩn đoán Bệnh tim (Tự viết code \& Dùng tool Weka)}
+
+Thực nghiệm được triển khai trên bộ dữ liệu thực tế \textbf{UCI Heart Disease (Cleveland --- 303 bệnh nhân, 13 chỉ số lâm sàng và nhãn chẩn đoán: \texttt{0 = Healthy}, \texttt{1 = HeartDisease})}.
+
+\textbf{7.1. Tự viết code Python (Chẩn đoán bệnh nhân chưa biết \& Chia 80/20 Confusion Matrix):}
+\begin{lstlisting}[language=Python, caption={Chương trình K-NN chẩn đoán bệnh tim và đánh giá hiệu năng 80/20}]
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+
+df = pd.read_csv('heart_cleveland_clean.csv')
+feature_names = ['age','sex','cp','trestbps','chol','fbs','restecg',
+                 'thalach','exang','oldpeak','slope','ca','thal']
+X = df[feature_names].values
+y = (df['target'] > 0).astype(int).values
+
+scaler = StandardScaler()
+X_norm = scaler.fit_transform(X)
+
+clf_full = KNeighborsClassifier(n_neighbors=5).fit(X_norm, y)
+patient_unknown = np.array([[58, 1, 4, 145, 250, 0, 2, 130, 1, 2.4, 2, 2, 7]])
+diagnosis = clf_full.predict(scaler.transform(patient_unknown))[0]
+print("[7.1.1] Ket luan chan doan:", "MAC BENH TIM (1)" if diagnosis == 1 else "BINH THUONG (0)")
+
+X_tr, X_te, y_tr, y_te = train_test_split(X_norm, y, test_size=0.20, random_state=42, stratify=y)
+for k in [3, 5, 7, 9]:
+    model = KNeighborsClassifier(n_neighbors=k).fit(X_tr, y_tr)
+    y_hat = model.predict(X_te)
+    cm = confusion_matrix(y_te, y_hat)
+    print(f"k={k} | Acc={accuracy_score(y_te, y_hat)*100:.2f}% | "
+          f"Recall={recall_score(y_te, y_hat)*100:.2f}% | CM={cm.tolist()}")
+\end{lstlisting}
+
+\textbf{Kết quả thực nghiệm Mục 7.1 (Code Python) \& Mục 7.2 (Công cụ Weka):}
+\begin{itemize}
+    \item \textbf{Mục 7.1.1 \& 7.2.1 (Chẩn đoán bệnh nhân chưa biết):} Với bệnh nhân mới (Nam, 58 tuổi, đau ngực kiểu 4, huyết áp $145\text{ mmHg}$, Cholesterol $250\text{ mg/dl}$, nhịp tim tối đa $130\text{ bpm}$, độ chênh ST $2.4$, số mạch hẹp $ca=2$, $thal=7$), cả chương trình Python và phần mềm \textbf{Weka} (sử dụng bộ phân lớp \texttt{lazy.IBk -K 5} với chế độ \texttt{Supplied test set} trên file \texttt{heart\_unknown\_patient.arff}) đều dự đoán chính xác bệnh nhân thuộc lớp \textbf{\texttt{HeartDisease (1)}} với tỷ lệ đồng thuận $100\%$.
+    \item \textbf{Mục 7.1.2 \& 7.2.2 (Đánh giá 80\% Huấn luyện = 242 mẫu, 20\% Kiểm thử = 61 mẫu qua Confusion Matrix):}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Số láng giềng $k$}} & \textbf{\textcolor{uednavy}{TN}} & \textbf{\textcolor{uednavy}{FP}} & \textbf{\textcolor{uednavy}{FN}} & \textbf{\textcolor{uednavy}{TP}} & \textbf{\textcolor{uednavy}{Accuracy}} & \textbf{\textcolor{uednavy}{Precision}} & \textbf{\textcolor{uednavy}{Recall}} & \textbf{\textcolor{uednavy}{F1-Score}} \\ \hline
+$k = 3$ & 25 & 8 & 1 & 27 & 85.25\% & 77.14\% & 96.43\% & 85.71\% \\ \hline
+\textbf{$k = 5$ (Tối ưu)} & \textbf{26} & \textbf{7} & \textbf{1} & \textbf{27} & \textbf{86.89\%} & \textbf{79.41\%} & \textbf{96.43\%} & \textbf{87.10\%} \\ \hline
+$k = 7$ & 26 & 7 & 2 & 26 & 85.25\% & 78.79\% & 92.86\% & 85.25\% \\ \hline
+$k = 9$ & 25 & 8 & 2 & 26 & 83.61\% & 76.47\% & 92.86\% & 83.87\% \\ \hline
+\end{tabular}
+\caption{Bảng đánh giá hiệu năng K-NN chẩn đoán bệnh tim thông qua Confusion Matrix (Chia 80/20)}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{heart_knn_results.png}
+    \caption{Kết quả Mục 7.1.2 \& 7.2.3: Bảng Confusion Matrix tại $k=5$ và Biểu đồ phân tán Scatter Plot giữa Tuổi (\texttt{age}) và Nhịp tim tối đa (\texttt{thalach})}
+\end{figure}
+
+\subsection{Thuật toán Na\"ive Bayes}
+
+\subsubsection{Khái niệm và Ý tưởng}
+\textbf{Na\"ive Bayes} là thuật toán phân lớp thống kê dựa trên \textbf{Định lý Bayes} với giả định đơn giản hóa (\textit{``ngây thơ'' --- na\"ive}) rằng các thuộc tính đặc trưng $x_1, x_2, \dots, x_d$ của một mẫu là \textbf{độc lập có điều kiện với nhau} khi đã biết nhãn lớp $c_k$:
+\[
+    P(c_k \mid X) = \frac{P(X \mid c_k) P(c_k)}{P(X)} \propto P(c_k) \prod_{j=1}^{d} P(x_j \mid c_k)
+\]
+
+\subsubsection{Quy trình thực hiện Phân lớp dựa trên Na\"ive Bayes}
+\begin{enumerate}
+    \item \textbf{Bước 1 (Ước lượng xác suất tiên nghiệm --- Prior):} Tính tỷ lệ mẫu của từng lớp $c_k$ trong tập huấn luyện: $P(c_k) = \frac{N_{c_k}}{N}$.
+    \item \textbf{Bước 2 (Ước lượng xác suất có điều kiện --- Likelihood):} Tính tần suất xuất hiện của từng giá trị thuộc tính $x_j$ trong nội bộ lớp $c_k$: $P(x_j \mid c_k) = \frac{\text{count}(x_j, c_k)}{N_{c_k}}$.
+    \item \textbf{Bước 3 (Tính điểm hậu nghiệm cho mẫu mới $X$):} Với mỗi lớp $c_k$, tính tích $S(c_k) = P(c_k) \prod_{j=1}^d P(x_j \mid c_k)$.
+    \item \textbf{Bước 4 (Quyết định nhãn lớp --- MAP):} Gán mẫu $X$ vào lớp đạt giá trị hậu nghiệm lớn nhất: $\hat{y} = \arg\max_{c_k} S(c_k)$.
+\end{enumerate}
+
+\subsubsection{Mã giả thuật toán Na\"ive Bayes}
+\begin{lstlisting}[caption={Mã giả thuật toán phân lớp Naïve Bayes}]
+PROCEDURE Train_And_Predict_NaiveBayes(TrainData D, QuerySample X_q)
+BEGIN
+    FOR EACH class c IN Classes DO
+        N_c <- number of samples in D with label == c
+        Prior[c] <- N_c / |D|
+        FOR j = 1 TO d DO
+            Likelihood[j, X_qj, c] <- (count of samples in class c with attr_j == X_qj) / N_c
+        END FOR
+    END FOR
+
+    FOR EACH class c IN Classes DO
+        PosteriorScore[c] <- Prior[c]
+        FOR j = 1 TO d DO
+            PosteriorScore[c] <- PosteriorScore[c] * Likelihood[j, X_qj, c]
+        END FOR
+    END FOR
+    RETURN ARGMAX_{c} (PosteriorScore[c])
+END PROCEDURE
+\end{lstlisting}
+
+\subsubsection{Ví dụ minh họa tính tay và Chương trình Python}
+\begin{itemize}
+    \item \textbf{4.1 \& 4.2. Mô tả bài toán và dữ liệu:} Lấy trực tiếp bài tập \texttt{Ex4} (10 bản ghi nhị phân $A, B, C \in \{0, 1\}$, dự đoán cho mẫu $X = (0, 1, 0)$) và bài tập \texttt{Ex5} (14 bản ghi thời tiết Play Tennis, dự đoán cho mẫu ID 15: $X_{15} = (\text{Sunny, Cool, High, True})$) ở Phần II.
+    \item \textbf{4.3. Tóm tắt kết quả tính tay:}
+    \begin{itemize}
+        \item Với \texttt{Ex4}: $P(+\mid X) \propto 0.4 \times 0.2 \times 0.2 \times 0.5 = \mathbf{0.008} > P(-\mid X) \propto 0.6 \times 0.4 \times 0.0 \times 0.5 = \mathbf{0.000} \implies$ Dự đoán thuộc \textbf{Lớp $(+)$}.
+        \item Với \texttt{Ex5}: $P(\text{Yes}\mid X_{15}) \propto \frac{2}{9}\cdot\frac{3}{9}\cdot\frac{3}{9}\cdot\frac{3}{9}\cdot\frac{9}{14} \approx \mathbf{0.00529} < P(\text{No}\mid X_{15}) \propto \frac{3}{5}\cdot\frac{1}{5}\cdot\frac{4}{5}\cdot\frac{3}{5}\cdot\frac{5}{14} \approx \mathbf{0.02057} \implies$ Dự đoán ID 15 là \textbf{\texttt{Play = No}}.
+    \end{itemize}
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption={Chương trình Python cài đặt bộ phân lớp Categorical Naïve Bayes}]
+from collections import Counter
+
+class CategoricalNaiveBayes:
+    def __init__(self):
+        self.priors = {}
+        self.cond_probs = {}
+        self.classes = []
+
+    def fit(self, X_rows, y_labels):
+        n_total = len(y_labels)
+        counts = Counter(y_labels)
+        self.classes = list(counts.keys())
+        for c, cnt in counts.items():
+            self.priors[c] = cnt / n_total
+            sub_rows = [x for x, y in zip(X_rows, y_labels) if y == c]
+            self.cond_probs[c] = [Counter(col) for col in zip(*sub_rows)]
+
+    def predict_scores(self, query_x):
+        scores = {}
+        for c in self.classes:
+            n_c = sum(self.cond_probs[c][0].values())
+            prod = self.priors[c]
+            for j, val in enumerate(query_x):
+                prod *= (self.cond_probs[c][j][val] / n_c)
+            scores[c] = prod
+        return max(scores, key=scores.get), scores
+\end{lstlisting}
+
+\subsubsection{Ưu và Nhược điểm của thuật toán Na\"ive Bayes}
+\begin{itemize}
+    \item \textbf{Ưu điểm:} (1) Tốc độ huấn luyện cực nhanh, chỉ cần quét dữ liệu 1 lần ($O(N \cdot d)$); (2) Cần ít dữ liệu huấn luyện để ước lượng tham số và hoạt động rất tốt trên dữ liệu nhiều chiều (như phân loại văn bản); (3) Ít bị ảnh hưởng bởi các thuộc tính nhiễu.
+    \item \textbf{Nhược điểm:} (1) Giả định độc lập có điều kiện giữa các thuộc tính ít khi thỏa mãn tuyệt đối trong thực tế; (2) Nếu một giá trị thuộc tính không xuất hiện trong lớp $c_k$ ở tập huấn luyện thì xác suất có điều kiện bằng $0$, làm triệt tiêu toàn bộ tích hậu nghiệm (cần dùng \textit{Laplace Smoothing}).
+\end{itemize}
+
+\subsection{Thuật toán Decision Tree: C4.5 và ID3}
+
+\subsubsection{Khái niệm và Ý tưởng}
+\textbf{Cây quyết định (\textit{Decision Tree})} là mô hình phân lớp biểu diễn tri thức dưới dạng cấu trúc cây phân nhánh từ trên xuống: mỗi \textbf{nút trong} kiểm tra giá trị của một thuộc tính, mỗi \textbf{nhánh} ứng với kết quả kiểm tra, và mỗi \textbf{nút lá} chứa nhãn lớp dự đoán.
+\begin{itemize}
+    \item \textbf{Thuật toán ID3 (Quinlan, 1986):} Sử dụng độ đo \textbf{Entropy} và \textbf{Độ lợi thông tin (\textit{Information Gain})} để chọn thuộc tính giảm nhiều độ hỗn loạn nhất tại mỗi nút:
+    \[
+        H(S) = -\sum_{i=1}^{m} p_i \log_2(p_i), \qquad \text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v)
+    \]
+    \item \textbf{Thuật toán C4.5 (Quinlan, 1993):} Nâng cấp từ ID3 với 3 cải tiến lớn: (1) Dùng \textbf{Gain Ratio} $=\frac{\text{Gain}(S,A)}{\text{SplitInfo}(S,A)}$ để khắc phục việc ID3 thiên vị thuộc tính có nhiều giá trị rời rạc; (2) Xử lý được \textbf{thuộc tính số liên tục} bằng cách tìm ngưỡng chia nhị phân $A \le t$ (như thuộc tính $a_3$ trong bài tập \texttt{Ex8}); (3) Có cơ chế cắt tỉa cây (\textit{Pruning}) chống Overfitting.
+    \item \textbf{Chỉ số Gini Index (dùng trong CART \& bài tập \texttt{Ex6, Ex7, Ex8}):}
+    \[
+        \text{Gini}(S) = 1 - \sum_{i=1}^{m} p_i^2, \qquad \text{Gini}_A(S) = \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} \text{Gini}(S_v)
+    \]
+    Thuộc tính tốt nhất theo Gini là thuộc tính có $\text{Gini}_A(S)$ \textbf{nhỏ nhất}.
+\end{itemize}
+
+\subsubsection{Quy trình thực hiện và Mã giả}
+\begin{lstlisting}[caption={Mã giả thuật toán xây dựng cây quyết định ID3 / C4.5}]
+FUNCTION Induce_Decision_Tree(Dataset S, AttributeSet Attrs)
+BEGIN
+    1. IF all samples in S have the same label c THEN
+           RETURN LeafNode(label = c)
+    2. IF Attrs IS EMPTY THEN
+           RETURN LeafNode(label = MajorityClass(S))
+    3. Compute BaseEntropy H(S)
+    4. FOR EACH attribute A IN Attrs DO
+           (If A is continuous, evaluate candidate split thresholds t)
+           Compute InformationGain(S, A) or GiniIndex(S, A)
+       END FOR
+    5. A_best <- Attribute with maximum Gain (or minimum Gini)
+    6. Root <- InternalNode(test_attribute = A_best)
+    7. FOR EACH branch condition v OF A_best DO
+           S_v <- subset of samples in S satisfying condition v
+           IF S_v IS EMPTY THEN
+               Attach LeafNode(MajorityClass(S)) to branch v of Root
+           ELSE
+               Attach Induce_Decision_Tree(S_v, Attrs \ {A_best}) to branch v
+           END IF
+       END FOR
+    8. RETURN Root
+END FUNCTION
+\end{lstlisting}
+
+\subsubsection{Ví dụ minh họa tính tay và Sơ đồ cây quyết định}
+Lấy bài tập \texttt{Ex6 \& Ex8} ở Phần II (9 mẫu với $4$ mẫu lớp $+$, $5$ mẫu lớp $-$):
+\begin{itemize}
+    \item Entropy tập gốc: $H(S) = -\frac{4}{9}\log_2\frac{4}{9} - \frac{5}{9}\log_2\frac{5}{9} = \mathbf{0.9911}$.
+    \item Độ lợi thông tin của các thuộc tính: $\text{Gain}(a_1) = \mathbf{0.2294}$, $\text{Gain}(a_2) = \mathbf{0.0072}$, và ngưỡng liên tục tốt nhất $\text{Gain}(a_3 \le 2.0) = \mathbf{0.1427}$.
+    \item Chỉ số Gini: $\text{Gini}(a_1) = \mathbf{0.3444} < \text{Gini}(a_2) = \mathbf{0.4889}$.
+    \item \textbf{Kết luận:} Chọn thuộc tính \textbf{$a_1$} làm nút gốc phân nhánh đầu tiên của cây quyết định. Trên nhánh $a_1 = T$ ($3+, 1-$), chia tiếp theo ngưỡng $a_3 \le 5.5$ và $a_2$; trên nhánh $a_1 = F$ ($1+, 4-$), chia tiếp theo $a_2 = T$ (4 mẫu đều thuộc lớp $-$ thuần khiết!).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=5.4cm, level distance=1.6cm},
+    level 2/.style={sibling distance=2.8cm, level distance=1.6cm},
+    decision/.style={diamond, aspect=2.1, draw=uednavy, fill=uedice, thick, inner sep=2pt, font=\bfseries\small},
+    plusleaf/.style={circle, draw=uedgreen, fill=green!18, thick, minimum size=0.8cm, font=\bfseries},
+    minusleaf/.style={circle, draw=uedred, fill=red!18, thick, minimum size=0.8cm, font=\bfseries},
+    edge from parent/.style={draw=uednavy, -Stealth, thick}
+]
+\node[decision] {Kiểm tra $a_1$}
+    child { node[decision] {Kiểm tra $a_3 \le 5.5$}
+        child { node[minusleaf] {$-$} edge from parent node[left, font=\footnotesize] {Đúng ($5.0$)} }
+        child { node[plusleaf] {$+$} edge from parent node[right, font=\footnotesize] {Sai ($\ge 6.0$)} }
+        edge from parent node[above left, font=\small\bfseries] {$a_1 = T\ (3+, 1-)$}
+    }
+    child { node[decision] {Kiểm tra $a_2$}
+        child { node[minusleaf] {$-$} edge from parent node[left, font=\footnotesize] {$a_2 = T\ (0+, 3-)$} }
+        child { node[decision] {$a_3 \le 6.0$}
+            child { node[plusleaf] {$+$} edge from parent node[left, font=\scriptsize] {Đúng} }
+            child { node[minusleaf] {$-$} edge from parent node[right, font=\scriptsize] {Sai} }
+            edge from parent node[right, font=\footnotesize] {$a_2 = F\ (1+, 1-)$}
+        }
+        edge from parent node[above right, font=\small\bfseries] {$a_1 = F\ (1+, 4-)$}
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Viết chương trình (Source code) cho bài toán Cây quyết định}
+\begin{lstlisting}[language=Python, caption={Chương trình Python tính Entropy, Information Gain và Gini Index cho Cây quyết định}]
+import math
+from collections import Counter
+
+def calc_entropy(y_list):
+    n = len(y_list)
+    if n == 0:
+        return 0.0
+    counts = Counter(y_list)
+    return -sum((cnt / n) * math.log2(cnt / n) for cnt in counts.values())
+
+def calc_gini(y_list):
+    n = len(y_list)
+    if n == 0:
+        return 0.0
+    counts = Counter(y_list)
+    return 1.0 - sum((cnt / n) ** 2 for cnt in counts.values())
+
+def evaluate_split(records, attr_idx, label_idx=-1):
+    n_total = len(records)
+    base_h = calc_entropy([r[label_idx] for r in records])
+    unique_vals = sorted(set(r[attr_idx] for r in records))
+    w_entropy, w_gini = 0.0, 0.0
+    for val in unique_vals:
+        sub_y = [r[label_idx] for r in records if r[attr_idx] == val]
+        weight = len(sub_y) / n_total
+        w_entropy += weight * calc_entropy(sub_y)
+        w_gini += weight * calc_gini(sub_y)
+    return base_h - w_entropy, w_gini
+\end{lstlisting}
+
+\subsubsection{Ưu và Nhược điểm của thuật toán Decision Tree (ID3 \& C4.5)}
+\begin{itemize}
+    \item \textbf{Ưu điểm:} (1) Mô hình hộp trắng (\textit{White-box}) cực kỳ dễ hiểu, có thể trích xuất trực tiếp thành tập luật \texttt{IF--THEN}; (2) Không yêu cầu chuẩn hóa dữ liệu đầu vào; (3) Xử lý được cả dữ liệu danh mục lẫn số liên tục (C4.5) và tự động chọn đặc trưng quan trọng nhất ở tầng trên của cây.
+    \item \textbf{Nhược điểm:} (1) Dễ xảy ra hiện tượng quá khớp (\textit{Overfitting}) khi cây phân nhánh quá sâu; (2) Nhạy cảm với biến động nhỏ trong dữ liệu huấn luyện (\textit{High variance}); (3) Thuật toán tham lam (\textit{Greedy}) chỉ tối ưu cục bộ tại từng nút.
+\end{itemize}
+
+\subsection{Phân cụm (Clustering)}
+
+\subsubsection{Khái niệm và Mục đích của Phân cụm}
+\textbf{Phân cụm (\textit{Clustering})} là kỹ thuật khai phá dữ liệu không giám sát thực hiện gom nhóm các đối tượng dữ liệu chưa được gán nhãn thành các cụm (\textit{clusters}) sao cho độ tương đồng giữa các phần tử trong cùng một cụm là cực đại và độ tương đồng giữa các phần tử thuộc hai cụm khác nhau là cực tiểu. Mục đích của Phân cụm là phát hiện cấu trúc phân nhóm tự nhiên của dữ liệu, nén dữ liệu và phát hiện điểm dị biệt.
+
+\subsubsection{Sự khác nhau giữa Phân cụm và Phân lớp}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{3.2cm}|p{5.7cm}|p{5.8cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Tiêu chí đối sánh}} & \textbf{\textcolor{uednavy}{Phân lớp (Classification)}} & \textbf{\textcolor{uednavy}{Phân cụm (Clustering)}} \\ \hline
+\textbf{Khái niệm} & Học mô hình từ dữ liệu đã có nhãn để phân loại mẫu mới vào các lớp xác định trước. & Tự động chia tập dữ liệu không nhãn thành các cụm dựa trên khoảng cách/độ tương đồng. \\ \hline
+\textbf{Cơ chế học máy} & Học có giám sát (\textit{Supervised Learning}). & Học không giám sát (\textit{Unsupervised Learning}). \\ \hline
+\textbf{Mục đích sử dụng} & \textbf{Dự báo (\textit{Prediction}):} Xác định nhãn lớp cho đối tượng tương lai. & \textbf{Khám phá (\textit{Exploration}):} Tìm hiểu cấu trúc gom nhóm tiềm ẩn của dữ liệu. \\ \hline
+\end{tabular}
+\caption{Sự khác biệt về khái niệm, cơ chế học và mục đích giữa Phân lớp và Phân cụm}
+\end{table}
+
+\subsection{Thuật toán K-Means}
+
+\subsubsection{Khái niệm / Ý tưởng và Quy trình thực hiện}
+\textbf{K-Means} là thuật toán phân cụm phân hoạch chia $N$ đối tượng trong không gian $\mathbb{R}^d$ thành $k$ cụm rời rạc $C_1, C_2, \dots, C_k$ nhằm cực tiểu hóa tổng bình phương khoảng cách từ mỗi điểm tới tâm cụm (\textit{Centroid} $\mu_j$) của nó:
+\[
+    J = \sum_{j=1}^{k} \sum_{x_i \in C_j} \| x_i - \mu_j \|_2^2
+\]
+\textbf{Quy trình 4 bước của K-Means:}
+\begin{enumerate}
+    \item \textbf{Bước 1 (Khởi tạo):} Chọn trước số cụm $k$ và khởi tạo tọa độ ban đầu cho $k$ tâm cụm $\mu_1^{(0)}, \mu_2^{(0)}, \dots, \mu_k^{(0)}$.
+    \item \textbf{Bước 2 (Gán điểm vào cụm):} Tính khoảng cách Euclid từ mỗi điểm $x_i$ đến $k$ tâm cụm và gán $x_i$ vào cụm có tâm gần nhất.
+    \item \textbf{Bước 3 (Cập nhật tâm cụm):} Tính lại tâm $\mu_j$ của mỗi cụm bằng trung bình cộng tọa độ tất cả các điểm thuộc cụm đó: $\mu_j = \frac{1}{|C_j|}\sum_{x_i \in C_j} x_i$.
+    \item \textbf{Bước 4 (Kiểm tra điều kiện dừng):} Lặp lại Bước 2 và Bước 3 cho tới khi không có điểm nào thay đổi cụm (tâm cụm hội tụ hoàn toàn).
+\end{enumerate}
+
+\subsubsection{Mã giả và Chương trình Python cho thuật toán K-Means}
+\begin{lstlisting}[caption={Mã giả thuật toán phân cụm K-Means}]
+PROCEDURE Run_KMeans(PointSet D, Integer k)
+BEGIN
+    1. Initialize k centroids: mu_1, mu_2, ..., mu_k
+    2. REPEAT
+           Initialize empty clusters: C_1 <- {}, C_2 <- {}, ..., C_k <- {}
+           FOR EACH point x_i IN D DO
+               j_star <- ARGMIN_{j = 1..k} EuclideanDistance(x_i, mu_j)
+               ADD x_i TO cluster C_{j_star}
+           END FOR
+           FOR j = 1 TO k DO
+               mu_j_new <- MEAN(all points in C_j)
+           END FOR
+       UNTIL (mu_j_new == mu_j for all j = 1..k)
+    3. RETURN Clusters {C_1..C_k} and Centroids {mu_1..mu_k}
+END PROCEDURE
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption={Chương trình Python cài đặt thuật toán K-Means trên bài tập 8 điểm}]
+import numpy as np
+
+pts = {
+    'A1': np.array([2.0, 10.0]), 'A2': np.array([2.0, 5.0]),
+    'A3': np.array([8.0, 4.0]),  'A4': np.array([5.0, 8.0]),
+    'A5': np.array([7.0, 5.0]),  'A6': np.array([6.0, 4.0]),
+    'A7': np.array([1.0, 2.0]),  'A8': np.array([4.0, 9.0])
+}
+centers = [pts['A1'].copy(), pts['A4'].copy(), pts['A7'].copy()]
+
+for step in range(1, 10):
+    groups = {0: [], 1: [], 2: []}
+    for name, coord in pts.items():
+        d_list = [np.linalg.norm(coord - c) for c in centers]
+        groups[int(np.argmin(d_list))].append(name)
+    new_centers = [np.mean([pts[m] for m in groups[i]], axis=0) for i in range(3)]
+    print(f"Vong {step}: Cum={groups} | Tam={[np.round(c, 2).tolist() for c in new_centers]}")
+    if all(np.allclose(centers[i], new_centers[i]) for i in range(3)):
+        break
+    centers = new_centers
+\end{lstlisting}
+
+\subsubsection{Ưu và Nhược điểm của thuật toán K-Means}
+\begin{itemize}
+    \item \textbf{Ưu điểm:} (1) Tốc độ thực thi rất nhanh với độ phức tạp tuyến tính $O(t \cdot k \cdot N \cdot d)$; (2) Thuật toán đơn giản, dễ mở rộng cho tập dữ liệu lớn và tâm cụm có ý nghĩa đại diện trực quan.
+    \item \textbf{Nhược điểm:} (1) Người dùng phải xác định trước tham số $k$; (2) Nhạy cảm với việc chọn tâm khởi tạo ban đầu và dễ bị kéo lệch bởi các điểm ngoại lai (\textit{outliers}); (3) Chỉ phù hợp với các cụm có hình cầu lồi (\textit{convex/spherical}).
+\end{itemize}
+
+\subsection{Luật kết hợp (Association Rules)}
+
+\subsubsection{Khái niệm và Các miền ứng dụng}
+\begin{itemize}
+    \item \textbf{Khái niệm:} Khai phá luật kết hợp là quá trình tìm kiếm các mối liên hệ kéo theo dạng $X \Rightarrow Y$ ($X, Y \subset I,\ X \cap Y = \emptyset$) giữa các tập mục (\textit{itemsets}) trong cơ sở dữ liệu giao dịch $T$, thỏa mãn ngưỡng hỗ trợ tối thiểu (\texttt{minsup}) và ngưỡng tin cậy tối thiểu (\texttt{minconf}):
+    \[
+        s(X \Rightarrow Y) = \frac{\sigma(X \cup Y)}{|T|} \ge \text{minsup}, \qquad \text{conf}(X \Rightarrow Y) = \frac{\sigma(X \cup Y)}{\sigma(X)} \ge \text{minconf}
+    \]
+    \item \textbf{Các miền ứng dụng:} Phân tích giỏ hàng bán lẻ (\textit{Market Basket Analysis}), gợi ý sản phẩm thương mại điện tử, khai phá tổ hợp triệu chứng--bệnh lý trong y khoa, phân tích nhật ký truy cập Web.
+\end{itemize}
+
+\subsubsection{Thuật toán APRIORI (Ý tưởng, Ví dụ minh họa, Ưu/Nhược điểm)}
+\begin{itemize}
+    \item \textbf{3.1. Ý tưởng:} Dựa trên \textbf{Nguyên lý Apriori}: \textit{``Mọi tập con của một tập mục phổ biến đều phải phổ biến; ngược lại, nếu một tập mục không phổ biến thì mọi tập cha chứa nó đều không phổ biến và được cắt tỉa (Pruned) ngay lập tức''}. Thuật toán lặp theo từng mức độ dài $k = 1, 2, \dots$: sinh ứng viên $C_k = F_{k-1} \bowtie F_{k-1}$, cắt tỉa ứng viên vi phạm nguyên lý Apriori, rồi quét CSDL để lọc $F_k$.
+    \item \textbf{3.2. Ví dụ minh họa:} Xét CSDL gồm 5 giao dịch mua sắm thiết bị công nghệ với ngưỡng $\text{minsup} = 40\%$ (tức $\ge 2/5$ giao dịch) và $\text{minconf} = 75\%$:
+    \begin{center}
+    \small
+    \begin{tabular}{|c|l||c|l|}
+    \hline
+    \rowcolor{uedice} \textbf{Mã GD} & \textbf{Các mặt hàng đã mua} & \textbf{Tầng Apriori} & \textbf{Các tập phổ biến ($\sigma \ge 2$)} \\ \hline
+    $T_1$ & $\{\text{Laptop, Chuột, Balo}\}$ & $F_1$ (1-itemset) & $\{\text{Laptop}\}:4,\ \{\text{Chuột}\}:4,\ \{\text{Balo}\}:3,\ \{\text{Bàn phím}\}:2$ \\ \hline
+    $T_2$ & $\{\text{Laptop, Chuột, Bàn phím}\}$ & $F_2$ (2-itemset) & $\{\text{Laptop, Chuột}\}:3,\ \{\text{Laptop, Balo}\}:3,\ \{\text{Chuột, Balo}\}:2$ \\ \hline
+    $T_3$ & $\{\text{Laptop, Balo}\}$ & & $\{\text{Chuột, Bàn phím}\}:2$ \textit{(Loại $\{\text{Laptop, Bàn phím}\}:1$)} \\ \hline
+    $T_4$ & $\{\text{Chuột, Bàn phím}\}$ & $F_3$ (3-itemset) & $\{\text{Laptop, Chuột, Balo}\}:2$ \textit{(Tỉa các bộ chứa cặp $<2$)} \\ \hline
+    $T_5$ & $\{\text{Laptop, Chuột, Balo}\}$ & \textbf{Luật mạnh} & $\{\text{Chuột, Balo}\} \Rightarrow \{\text{Laptop}\}$ ($s=40\%, \text{conf}=2/2=\mathbf{100\%}$) \\ \hline
+    \end{tabular}
+    \end{center}
+    \item \textbf{3.3. Ưu / Nhược điểm:} \textit{Ưu điểm:} Dễ cài đặt, cắt tỉa hiệu quả nhờ tính đóng dưới. \textit{Nhược điểm:} Phải quét CSDL nhiều lần ($k$ lần) và vẫn sinh số lượng ứng viên $C_k$ rất lớn khi số mặt hàng nhiều.
+\end{itemize}
+
+\subsubsection{Thuật toán FP-GROWTH (Ý tưởng, Ví dụ minh họa, Ưu/Nhược điểm)}
+\begin{itemize}
+    \item \textbf{4.1. Ý tưởng:} Khắc phục điểm yếu của Apriori bằng cách \textbf{chỉ quét CSDL đúng 2 lần} để nén các giao dịch vào cấu trúc cây tiền tố \textbf{FP-Tree (\textit{Frequent Pattern Tree})} và khai phá trực tiếp các tập phổ biến bằng chiến lược chia để trị trên các nhánh cây điều kiện (\textit{Conditional FP-Tree}) mà \textbf{không cần sinh bất kỳ tập ứng viên nào}.
+    \item \textbf{4.2. Ví dụ minh họa xây dựng cây FP-Tree:} Trên cùng 5 giao dịch $T_1 \dots T_5$ với $\text{minsup}=2$, thứ tự tần suất giảm dần là $L = (\text{Laptop}:4,\ \text{Chuột}:4,\ \text{Balo}:3,\ \text{Bàn phím}:2)$. Sau khi sắp xếp lại từng giao dịch theo thứ tự $L$ và chèn vào cây, ta thu được cây FP-Tree nén gọn như sau:
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[
+    level 1/.style={sibling distance=4.5cm, level distance=1.3cm},
+    level 2/.style={sibling distance=2.6cm, level distance=1.3cm},
+    level 3/.style={sibling distance=2.4cm, level distance=1.3cm},
+    fpnode/.style={rectangle, rounded corners=3pt, draw=uednavy, fill=uedice, thick, inner sep=4pt, font=\footnotesize\bfseries},
+    rootnode/.style={ellipse, draw=uednavy, fill=uednavy, text=white, thick, inner sep=4pt, font=\footnotesize\bfseries},
+    edge from parent/.style={draw=uednavy, -Stealth, thick}
+]
+\node[rootnode] {Root (null)}
+    child { node[fpnode] {Laptop : 4}
+        child { node[fpnode] {Chuột : 3}
+            child { node[fpnode] {Balo : 2} }
+            child { node[fpnode] {Bàn phím : 1} }
+        }
+        child { node[fpnode] {Balo : 1} }
+    }
+    child { node[fpnode] {Chuột : 1}
+        child { node[fpnode] {Bàn phím : 1} }
+    };
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{4.3. Ưu / Nhược điểm:} \textit{Ưu điểm:} Tốc độ nhanh hơn Apriori hàng chục lần trên dữ liệu lớn, chỉ quét CSDL 2 lần, không tốn bộ nhớ lưu ứng viên $C_k$. \textit{Nhược điểm:} Cấu trúc con trỏ cây FP-Tree phức tạp hơn khi cài đặt.
+\end{itemize}
+
+\subsection{Đánh giá mô hình (Model Evaluation)}
+
+\subsubsection{Các phương thức để xác định hiệu năng của mô hình Phân lớp / Phân cụm}
+\begin{itemize}
+    \item \textbf{Đánh giá mô hình Phân lớp:} (1) \textit{Hold-out Validation} (chia dữ liệu thành $80\%$ Training và $20\%$ Testing); (2) \textit{$k$-Fold Cross Validation} (chia $k$ phần bằng nhau, luân phiên kiểm thử $k$ lần); (3) \textit{Đường cong ROC \& chỉ số AUC}.
+    \item \textbf{Đánh giá mô hình Phân cụm:} (1) \textit{Độ đo nội tại} (Tổng bình phương sai số nội cụm SSE/Inertia, hệ số Silhouette $s \in [-1, 1]$, chỉ số Davies-Bouldin); (2) \textit{Độ đo ngoại tại} (Độ tinh khiết Purity, Adjusted Rand Index).
+\end{itemize}
+
+\subsubsection{Phương pháp Confusion Matrix: Định nghĩa và Giải thích các tham số}
+\textbf{Confusion Matrix (Ma trận nhầm lẫn)} là ma trận vuông đối chiếu trực tiếp số lượng mẫu theo nhãn thực tế (\textit{Actual / Ground truth}) với nhãn do mô hình dự đoán (\textit{Predicted}):
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Nhãn thực tế $\backslash$ Nhãn dự đoán}} & \textbf{\textcolor{uednavy}{Dự đoán: Dương tính ($+$)}} & \textbf{\textcolor{uednavy}{Dự đoán: Âm tính ($-$)}} \\ \hline
+\textbf{Thực tế: Dương tính ($+$)} & \textbf{TP (True Positive)} & \textbf{FN (False Negative)} \\ \hline
+\textbf{Thực tế: Âm tính ($-$)} & \textbf{FP (False Positive)} & \textbf{TN (True Negative)} \\ \hline
+\end{tabular}
+\caption{Ma trận nhầm lẫn (Confusion Matrix) cho bài toán phân lớp 2 lớp}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{TP (\textit{True Positive --- Dương tính thật}):} Số mẫu thực tế là Dương và mô hình dự đoán đúng là Dương.
+    \item \textbf{TN (\textit{True Negative --- Âm tính thật}):} Số mẫu thực tế là Âm và mô hình dự đoán đúng là Âm.
+    \item \textbf{FP (\textit{False Positive --- Dương tính giả / Sai lầm loại I}):} Số mẫu thực tế là Âm nhưng bị mô hình báo nhầm thành Dương.
+    \item \textbf{FN (\textit{False Negative --- Âm tính giả / Sai lầm loại II}):} Số mẫu thực tế là Dương nhưng bị mô hình bỏ sót, dự đoán nhầm thành Âm.
+\end{itemize}
+
+\subsubsection{Cách tính độ chính xác mô hình thông qua Confusion Matrix và Ví dụ}
+Từ 4 tham số của Confusion Matrix, ta tính được bộ 4 chỉ số đánh giá toàn diện:
+\[
+    \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}, \qquad \text{Precision} = \frac{TP}{TP + FP}
+\]
+\[
+    \text{Recall (Độ nhạy)} = \frac{TP}{TP + FN}, \qquad \text{F1-Score} = \frac{2 \times \text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+\]
+
+\textbf{Ví dụ tính tay minh họa trên tập kiểm thử gồm 12 ca sàng lọc y tế:}
+Giả sử tập kiểm thử gồm 12 bệnh nhân (trong đó thực tế có 6 ca Dương tính $+$ và 6 ca Âm tính $-$). Kết quả mô hình dự đoán ghi nhận được: $TP = 5$ ca, $FN = 1$ ca, $FP = 2$ ca, $TN = 4$ ca. Khi đó:
+\begin{itemize}
+    \item Độ chính xác tổng thể: $\text{Accuracy} = \frac{5 + 4}{5 + 4 + 2 + 1} = \frac{9}{12} = \mathbf{75.00\%}$.
+    \item Độ chuẩn xác dương tính: $\text{Precision} = \frac{5}{5 + 2} = \frac{5}{7} \approx \mathbf{71.43\%}$.
+    \item Độ nhạy phát hiện bệnh: $\text{Recall} = \frac{5}{5 + 1} = \frac{5}{6} \approx \mathbf{83.33\%}$.
+    \item Điểm cân bằng điều hòa: $\text{F1-Score} = \frac{2 \times 0.7143 \times 0.8333}{0.7143 + 0.8333} \approx \mathbf{76.92\%}$.
+\end{itemize}
+
+\newpage
+\section{PHẦN II: THỰC HÀNH}
+\label{sec:phan2_thuchanh}
+
+\subsection{Bài tập Ex1: Phân lớp K-NN trên miền dữ liệu 1 chiều ($z = 5.0$)}
+
+\textbf{Yêu cầu đề bài:} Cho tập dữ liệu gồm 10 điểm một chiều $(x_i, y_i)$. Áp dụng thuật toán K-NN để phân lớp cho điểm truy vấn $z = 5.0$ với $k \in \{1, 3, 5, 9\}$ láng giềng gần nhất theo nguyên tắc bỏ phiếu đa số (\textit{majority vote}).
+
+\textbf{Bước 1: Lập bảng tính khoảng cách $d(x_i, z) = |x_i - 5.0|$ và xếp hạng}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{Chỉ số $i$} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+\textbf{Tọa độ $x_i$} & $0.5$ & $3.0$ & $4.5$ & $4.6$ & $4.9$ & $5.2$ & $5.3$ & $5.5$ & $7.0$ & $9.5$ \\ \hline
+\textbf{Nhãn $y_i$} & $-$ & $-$ & $+$ & $+$ & $+$ & $-$ & $-$ & $+$ & $-$ & $-$ \\ \hline
+\textbf{$d_i = |x_i - 5.0|$} & $4.5$ & $2.0$ & $0.5$ & $0.4$ & $\mathbf{0.1}$ & $\mathbf{0.2}$ & $\mathbf{0.3}$ & $0.5$ & $2.0$ & $4.5$ \\ \hline
+\textbf{Thứ hạng gần nhất} & 9--10 & 7--8 & 5--6 & \textbf{4} & \textbf{1} & \textbf{2} & \textbf{3} & 5--6 & 7--8 & 9--10 \\ \hline
+\end{tabular}
+\caption{Bảng khoảng cách Euclid 1D và thứ hạng gần nhất so với điểm $z = 5.0$}
+\end{table}
+
+\textbf{Bước 2: Tổng hợp phiếu bầu và kết luận nhãn lớp cho từng giá trị $k$}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{|c|l|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Số láng giềng}} & \textbf{\textcolor{uednavy}{Tập $k$ điểm gần $z = 5.0$ nhất}} & \textbf{\textcolor{uednavy}{Phiếu $(+)$}} & \textbf{\textcolor{uednavy}{Phiếu $(-)$}} & \textbf{\textcolor{uednavy}{Nhãn dự đoán}} \\ \hline
+\textbf{$k = 1$} & $\{x_5=4.9(+)\}$ & \textbf{1} & 0 & \textbf{Lớp $+$} \\ \hline
+\textbf{$k = 3$} & $\{x_5=4.9(+),\ x_6=5.2(-),\ x_7=5.3(-)\}$ & 1 & \textbf{2} & \textbf{Lớp $-$} \\ \hline
+\textbf{$k = 5$} & $\{4.9(+),\ 5.2(-),\ 5.3(-),\ 4.6(+),\ 4.5(+)\}$ \textit{(hoặc $5.5(+)$)} & \textbf{3} & 2 & \textbf{Lớp $+$} \\ \hline
+\textbf{$k = 9$} & $\{4.9(+), 5.2(-), 5.3(-), 4.6(+), 4.5(+), 5.5(+), 3.0(-), 7.0(-), 0.5(-)\}$ & 4 & \textbf{5} & \textbf{Lớp $-$} \\ \hline
+\end{tabular}
+\caption{Kết quả phân lớp điểm $z = 5.0$ theo $k \in \{1, 3, 5, 9\}$}
+\end{table}
+
+\subsection{Bài tập Ex2: Phân lớp K-NN 2 chiều cho $s_{\text{query}} = (7, 5)$ và Đánh giá 80/20}
+
+\subsubsection*{Câu (a): Phân lớp điểm truy vấn $s_{\text{query}} = (7, 5)$ với $k \in \{1, 3, 5, 9\}$}
+Tập huấn luyện trong đề gồm đầy đủ $N = 20$ điểm dữ liệu (8 điểm đầu mang nhãn $+$, 12 điểm sau mang nhãn $-$). Khoảng cách Euclid từ mỗi điểm $(X_1, X_2)$ tới $s_{\text{query}}(7, 5)$ là $d = \sqrt{(X_1 - 7)^2 + (X_2 - 5)^2}$:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{|c|c|c|c|c|c||c|c|c|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{Dòng} & \textbf{$X_1$} & \textbf{$X_2$} & \textbf{Lớp} & \textbf{$d^2$} & \textbf{$d$} & \textbf{Dòng} & \textbf{$X_1$} & \textbf{$X_2$} & \textbf{Lớp} & \textbf{$d^2$} & \textbf{$d$} \\ \hline
+1 & 4 & 3 & $+$ & $13$ & $3.606$ & 11 & 5 & 8 & $-$ & $13$ & $3.606$ \\ \hline
+2 & 3 & 7 & $+$ & $20$ & $4.472$ & 12 & 7 & 8 & $-$ & $9$ & $3.000$ \\ \hline
+\textbf{3} & \textbf{7} & \textbf{4} & \textbf{$+$} & \textbf{1} & \textbf{1.000 (\#1)} & \textbf{13} & \textbf{7} & \textbf{6} & \textbf{$-$} & \textbf{1} & \textbf{1.000 (\#3)} \\ \hline
+4 & 4 & 1 & $+$ & $25$ & $5.000$ & 14 & 4 & 10 & $-$ & $34$ & $5.831$ \\ \hline
+\textbf{5} & \textbf{6} & \textbf{5} & \textbf{$+$} & \textbf{1} & \textbf{1.000 (\#2)} & \textbf{15} & \textbf{9} & \textbf{7} & \textbf{$-$} & \textbf{8} & \textbf{2.828 (\#9)} \\ \hline
+\textbf{6} & \textbf{5} & \textbf{6} & \textbf{$+$} & \textbf{5} & \textbf{2.236 (\#7)} & \textbf{16} & \textbf{5} & \textbf{4} & \textbf{$-$} & \textbf{5} & \textbf{2.236 (\#8)} \\ \hline
+7 & 3 & 7 & $+$ & $20$ & $4.472$ & \textbf{17} & \textbf{8} & \textbf{5} & \textbf{$-$} & \textbf{1} & \textbf{1.000 (\#4)} \\ \hline
+8 & 6 & 2 & $+$ & $10$ & $3.162$ & \textbf{18} & \textbf{6} & \textbf{6} & \textbf{$-$} & \textbf{2} & \textbf{1.414 (\#6)} \\ \hline
+9 & 4 & 6 & $-$ & $10$ & $3.162$ & \textbf{19} & \textbf{7} & \textbf{4} & \textbf{$-$} & \textbf{1} & \textbf{1.000 (\#5)} \\ \hline
+10 & 4 & 4 & $-$ & $10$ & $3.162$ & 20 & 8 & 8 & $-$ & $10$ & $3.162$ \\ \hline
+\end{tabular}
+\caption{Bảng tính khoảng cách Euclid cho toàn bộ 20 mẫu huấn luyện của bài tập Ex2}
+\end{table}
+
+\textbf{Kết quả phân lớp cho $s_{\text{query}} = (7, 5)$:}
+\begin{itemize}
+    \item Có đúng 5 điểm cùng đạt khoảng cách nhỏ nhất $d = 1.000$: Dòng 3 $(7,4,+)$, Dòng 5 $(6,5,+)$, Dòng 13 $(7,6,-)$, Dòng 17 $(8,5,-)$, Dòng 19 $(7,4,-)$.
+    \item \textbf{Với $k = 1$:} Chọn điểm đầu tiên đạt $d_{\min} = 1.000$ là Dòng 3 $(7,4,+) \implies$ \textbf{Lớp $+$}.
+    \item \textbf{Với $k = 3$:} Ba điểm đầu tiên đạt $d = 1.000$ là Dòng 3 $(+)$, Dòng 5 $(+)$, Dòng 13 $(-)$ ($2$ phiếu $+$, $1$ phiếu $-$) $\implies$ \textbf{Lớp $+$} \textit{(Nếu tính gộp cả 5 điểm đồng hạng $d=1.0$ thì tỷ lệ là $2+$ và $3-$)}.
+    \item \textbf{Với $k = 5$:} Lấy trọn cả 5 điểm có $d = 1.000$ (Dòng 3, 5, 13, 17, 19) $\implies 2$ phiếu $+$, $3$ phiếu $-\implies$ \textbf{Lớp $-$}.
+    \item \textbf{Với $k = 9$:} Lấy 9 điểm có $d \le 2.828$ (thêm Dòng 18 $(-)$, Dòng 6 $(+)$, Dòng 16 $(-)$, Dòng 15 $(-)$) $\implies 3$ phiếu $+$, $6$ phiếu $-\implies$ \textbf{Lớp $-$}.
+\end{itemize}
+
+\subsubsection*{Câu (b): Chia 80\% Huấn luyện (16 mẫu) / 20\% Kiểm thử (4 mẫu) và Đánh giá với $k = 1, 3, 5, 7, 9$}
+Chia cân bằng theo tỷ lệ 80/20: Tập huấn luyện gồm 16 mẫu (Dòng 1--6 thuộc lớp $+$ và Dòng 9--18 thuộc lớp $-$); tập kiểm thử gồm 4 mẫu còn lại là $T_1 = \text{Dòng 7 }(3,7,+)$, $T_2 = \text{Dòng 8 }(6,2,+)$, $T_3 = \text{Dòng 19 }(7,4,-)$, $T_4 = \text{Dòng 20 }(8,8,-)$:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Giá trị $k$}} & \textbf{\textcolor{uednavy}{Dự đoán $[T_1, T_2, T_3, T_4]$}} & \textbf{\textcolor{uednavy}{TP}} & \textbf{\textcolor{uednavy}{FN}} & \textbf{\textcolor{uednavy}{FP}} & \textbf{\textcolor{uednavy}{TN}} & \textbf{\textcolor{uednavy}{Accuracy}} & \textbf{\textcolor{uednavy}{Precision}} & \textbf{\textcolor{uednavy}{Recall}} \\ \hline
+$k = 1$ & $[+,\ +,\ +,\ -]$ & 2 & 0 & 1 & 1 & \textbf{75.00\%} & 66.67\% & 100.0\% \\ \hline
+$k = 3$ & $[+,\ +,\ +,\ -]$ & 2 & 0 & 1 & 1 & \textbf{75.00\%} & 66.67\% & 100.0\% \\ \hline
+$k = 5$ & $[-,\ +,\ -,\ -]$ & 1 & 1 & 0 & 2 & \textbf{75.00\%} & 100.0\% & 50.00\% \\ \hline
+$k = 7$ & $[-,\ +,\ -,\ -]$ & 1 & 1 & 0 & 2 & \textbf{75.00\%} & 100.0\% & 50.00\% \\ \hline
+$k = 9$ & $[-,\ +,\ -,\ -]$ & 1 & 1 & 0 & 2 & \textbf{75.00\%} & 100.0\% & 50.00\% \\ \hline
+\end{tabular}
+\caption{Bảng Confusion Matrix và hiệu năng phân lớp K-NN ở câu Ex2(b)}
+\end{table}
+
+\subsection{Bài tập Ex3: Thực nghiệm K-NN trên tập dữ liệu thực Iris (UCI)}
+
+\begin{itemize}
+    \item \textbf{Nguồn dữ liệu:} Tải trực tiếp từ kho UCI (\url{https://archive.ics.uci.edu/ml/datasets/iris}), gồm 150 mẫu hoa thuộc 3 loài (\texttt{Iris-setosa, Iris-versicolor, Iris-virginica}) với 4 thuộc tính đo bằng cm.
+    \item \textbf{Chọn 2 đặc trưng mạnh nhất qua Scatter Plot 2D:} Khi trực quan hóa các cặp thuộc tính trên mặt phẳng 2D (Hình \ref{fig:iris_ex3_new}), hai thuộc tính \textbf{\texttt{Petal Length}} và \textbf{\texttt{Petal Width}} có khả năng phân tách 3 cụm loài hoa rõ ràng nhất ($r = 0.9629$), trong khi cặp \texttt{Sepal Length} -- \texttt{Sepal Width} bị chồng lấn mạnh giữa \texttt{Versicolor} và \texttt{Virginica}.
+    \item \textbf{Kết quả thực nghiệm (Chia 80\% Train = 120 mẫu, 20\% Test = 30 mẫu):}
+    \begin{itemize}
+        \item Với \textbf{2 đặc trưng mạnh nhất (\texttt{Petal Length, Petal Width})}: Tại $k=1$ đạt Accuracy \textbf{100.00\%} (30/30 mẫu đúng); tại $k = 3, 5, 7, 9$ đạt \textbf{96.67\%} (29/30 mẫu đúng).
+        \item Với \textbf{Full 4 đặc trưng}: Tại $k = 3, 5, 9$ đạt \textbf{100.00\%}; tại $k = 1, 7$ đạt \textbf{96.67\%}.
+    \end{itemize}
+    \item \textbf{Thảo luận \& Kết luận:} Việc chọn lọc 2 đặc trưng mạnh nhất giúp giảm một nửa số chiều dữ liệu và giảm $50\%$ khối lượng phép tính khoảng cách mà vẫn giữ được độ chính xác phân lớp $96.67\% \div 100\%$.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{ex3_iris_scatter_comparison.png}
+    \caption{So sánh Scatter Plot 2D giữa cặp thuộc tính đài hoa (\texttt{Sepal}) và cặp thuộc tính cánh hoa (\texttt{Petal}) trên tập Iris}
+    \label{fig:iris_ex3_new}
+\end{figure}
+
+\subsection{Bài tập Ex4: Phân lớp Na\"ive Bayes trên tập dữ liệu nhị phân 10 bản ghi}
+
+Từ bảng dữ liệu 10 bản ghi trong đề: Lớp $(+)$ có 5 mẫu (Record 1, 5, 6, 9, 10) và Lớp $(-)$ có 5 mẫu (Record 2, 3, 4, 7, 8), suy ra $P(+) = P(-) = \frac{5}{10} = 0.5$.
+
+\subsubsection*{Câu (a): Ước lượng các xác suất có điều kiện}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|c||c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{Thuộc tính} & \textbf{$P(\cdot = 1 \mid +)$} & \textbf{$P(\cdot = 0 \mid +)$} & \textbf{Thuộc tính} & \textbf{$P(\cdot = 1 \mid -)$} & \textbf{$P(\cdot = 0 \mid -)$} \\ \hline
+\textbf{Thuộc tính $A$} & $3/5 = \mathbf{0.6}$ & $2/5 = \mathbf{0.4}$ & \textbf{Thuộc tính $A$} & $2/5 = \mathbf{0.4}$ & $3/5 = \mathbf{0.6}$ \\ \hline
+\textbf{Thuộc tính $B$} & $1/5 = \mathbf{0.2}$ & $4/5 = \mathbf{0.8}$ & \textbf{Thuộc tính $B$} & $2/5 = \mathbf{0.4}$ & $3/5 = \mathbf{0.6}$ \\ \hline
+\textbf{Thuộc tính $C$} & $4/5 = \mathbf{0.8}$ & $1/5 = \mathbf{0.2}$ & \textbf{Thuộc tính $C$} & $5/5 = \mathbf{1.0}$ & $0/5 = \mathbf{0.0}$ \\ \hline
+\end{tabular}
+\caption{Bảng xác suất có điều kiện của các thuộc tính $A, B, C$ theo từng lớp}
+\end{table}
+
+\subsubsection*{Câu (b): Dự đoán nhãn lớp cho mẫu kiểm thử $X = (A = 0,\ B = 1,\ C = 0)$}
+\begin{itemize}
+    \item \textbf{Điểm hậu nghiệm của lớp $(+)$:}
+    \[
+        P(X \mid +) P(+) = P(A=0\mid +)\cdot P(B=1\mid +)\cdot P(C=0\mid +)\cdot P(+) = 0.4 \times 0.2 \times 0.2 \times 0.5 = \mathbf{0.008}
+    \]
+    \item \textbf{Điểm hậu nghiệm của lớp $(-)$:}
+    \[
+        P(X \mid -) P(-) = P(A=0\mid -)\cdot P(B=1\mid -)\cdot P(C=0\mid -)\cdot P(-) = 0.6 \times 0.4 \times 0.0 \times 0.5 = \mathbf{0.000}
+    \]
+    \item \textbf{Kết luận:} Vì $0.008 > 0.000$, mẫu $X = (A=0, B=1, C=0)$ được phân vào \textbf{Lớp $(+)$}.
+\end{itemize}
+
+\subsection{Bài tập Ex5: Phân lớp Na\"ive Bayes cho bài toán Thời tiết (Mẫu ID 15)}
+
+Dựa trên 14 mẫu huấn luyện (ID 1 $\rightarrow$ 14: gồm $9$ mẫu \texttt{Play = Yes} và $5$ mẫu \texttt{Play = No}), cần phân lớp cho mẫu ID 15: $X_{15} = (\text{Outlook = Sunny,\ Temp = Cool,\ Humidity = High,\ Windy = True})$:
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Thành phần xác suất}} & \textbf{\textcolor{uednavy}{Lớp \texttt{Play = Yes} ($9/14$)}} & \textbf{\textcolor{uednavy}{Lớp \texttt{Play = No} ($5/14$)}} \\ \hline
+Xác suất tiên nghiệm $P(\text{Class})$ & $9/14 \approx 0.6429$ & $5/14 \approx 0.3571$ \\ \hline
+$P(\text{Outlook = Sunny} \mid \text{Class})$ & $2/9 \approx 0.2222$ & $3/5 = 0.6000$ \\ \hline
+$P(\text{Temp = Cool} \mid \text{Class})$ & $3/9 \approx 0.3333$ & $1/5 = 0.2000$ \\ \hline
+$P(\text{Humidity = High} \mid \text{Class})$ & $3/9 \approx 0.3333$ & $4/5 = 0.8000$ \\ \hline
+$P(\text{Windy = True} \mid \text{Class})$ & $3/9 \approx 0.3333$ & $3/5 = 0.6000$ \\ \hline
+\textbf{Tích hậu nghiệm $P(X_{15}\mid\text{Class})P(\text{Class})$} & $\frac{2}{9}\cdot\frac{3}{9}\cdot\frac{3}{9}\cdot\frac{3}{9}\cdot\frac{9}{14} = \mathbf{0.005291}$ & $\frac{3}{5}\cdot\frac{1}{5}\cdot\frac{4}{5}\cdot\frac{3}{5}\cdot\frac{5}{14} = \mathbf{0.020571}$ \\ \hline
+\textbf{Xác suất chuẩn hóa (\%)} & $20.46\%$ & \textbf{79.54\%} \\ \hline
+\end{tabular}
+\caption{Bảng tính chi tiết Na\"ive Bayes cho mẫu ID 15 (khớp 100\% bảng Hint của đề)}
+\end{table}
+
+\textbf{Kết luận Ex5:} Vì $0.020571 > 0.005291$, thuật toán Na\"ive Bayes dự đoán mẫu ID 15 có nhãn \textbf{\texttt{Play = No}}.
+
+\subsection{Bài tập Ex6 \& Ex8 (Decision Tree): Tính Entropy, Information Gain và Gini Index trên bảng 9 mẫu}
+
+\textit{(Ghi chú: \texttt{Ex6} ở trang 6--7 và \texttt{Ex8} ở trang 7--8 sử dụng cùng bảng dữ liệu 9 mẫu gồm $4$ mẫu lớp $+$ và $5$ mẫu lớp $-$, trong đó \texttt{Ex8} yêu cầu xét thêm thuộc tính số liên tục $a_3$).}
+
+\begin{enumerate}
+    \item \textbf{Câu (a) [Ex6 \& Ex8] --- Tính Entropy của tập dữ liệu gốc ($4+, 5-$):}
+    \[
+        \text{Entropy}(S) = -\frac{4}{9}\log_2\frac{4}{9} - \frac{5}{9}\log_2\frac{5}{9} = 0.5200 + 0.4711 = \mathbf{0.9911\text{ bits}}
+    \]
+
+    \item \textbf{Câu (b) [Ex6] --- Tính Information Gain của hai thuộc tính $a_1$ và $a_2$:}
+    \begin{itemize}
+        \item \textbf{Thuộc tính $a_1$:}
+        \begin{itemize}
+            \item Nhánh $a_1 = T$ ($4$ mẫu: $3+, 1-$): $H(a_1=T) = -\frac{3}{4}\log_2\frac{3}{4} - \frac{1}{4}\log_2\frac{1}{4} = \mathbf{0.8113}$.
+            \item Nhánh $a_1 = F$ ($5$ mẫu: $1+, 4-$): $H(a_1=F) = -\frac{1}{5}\log_2\frac{1}{5} - \frac{4}{5}\log_2\frac{4}{5} = \mathbf{0.7219}$.
+            \item $\text{Gain}(a_1) = 0.9911 - \left[\frac{4}{9}(0.8113) + \frac{5}{9}(0.7219)\right] = 0.9911 - 0.7616 = \mathbf{0.2294\text{ bits}}$.
+        \end{itemize}
+        \item \textbf{Thuộc tính $a_2$:}
+        \begin{itemize}
+            \item Nhánh $a_2 = T$ ($5$ mẫu: $2+, 3-$): $H(a_2=T) = -\frac{2}{5}\log_2\frac{2}{5} - \frac{3}{5}\log_2\frac{3}{5} = \mathbf{0.9710}$.
+            \item Nhánh $a_2 = F$ ($4$ mẫu: $2+, 2-$): $H(a_2=F) = -\frac{2}{4}\log_2\frac{2}{4} - \frac{2}{4}\log_2\frac{2}{4} = \mathbf{1.0000}$.
+            \item $\text{Gain}(a_2) = 0.9911 - \left[\frac{5}{9}(0.9710) + \frac{4}{9}(1.0000)\right] = 0.9911 - 0.9839 = \mathbf{0.0072\text{ bits}}$.
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Câu (b) [Ex8] --- Xét toàn bộ các ngưỡng chia của thuộc tính liên tục $a_3$ và chọn Best split trong $(a_1, a_2, a_3)$:}
+    Sắp xếp các giá trị của $a_3$: $1.0(+),\ 3.0(-),\ 4.0(+),\ 5.0(-,-),\ 6.0(+),\ 7.0(-,+),\ 8.0(-)$. Ta kiểm tra đầy đủ cả 6 ngưỡng trung điểm $t \in \{2.0, 3.5, 4.5, 5.5, 6.5, 7.5\}$:
+
+    \begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    \rowcolor{uedice} \textbf{Ngưỡng $a_3 \le t$} & \textbf{Nhánh Trái ($\le t$)} & \textbf{$H(\text{Trái})$} & \textbf{Nhánh Phải ($> t$)} & \textbf{$H(\text{Phải})$} & \textbf{$H(S \mid a_3 \le t)$} & \textbf{$\text{Gain}(a_3 \le t)$} \\ \hline
+    \textbf{$a_3 \le 2.0$} & $1+, 0-$ (1 mẫu) & $0.0000$ & $3+, 5-$ (8 mẫu) & $0.9544$ & $0.8484$ & \textbf{0.1427 (Max $a_3$)} \\ \hline
+    $a_3 \le 3.5$ & $1+, 1-$ (2 mẫu) & $1.0000$ & $3+, 4-$ (7 mẫu) & $0.9852$ & $0.9885$ & $0.0026$ \\ \hline
+    $a_3 \le 4.5$ & $2+, 1-$ (3 mẫu) & $0.9183$ & $2+, 4-$ (6 mẫu) & $0.9183$ & $0.9183$ & $0.0728$ \\ \hline
+    $a_3 \le 5.5$ & $2+, 3-$ (5 mẫu) & $0.9710$ & $2+, 2-$ (4 mẫu) & $1.0000$ & $0.9839$ & $0.0072$ \\ \hline
+    $a_3 \le 6.5$ & $3+, 3-$ (6 mẫu) & $1.0000$ & $1+, 2-$ (3 mẫu) & $0.9183$ & $0.9728$ & $0.0183$ \\ \hline
+    $a_3 \le 7.5$ & $4+, 4-$ (8 mẫu) & $1.0000$ & $0+, 1-$ (1 mẫu) & $0.0000$ & $0.8889$ & $0.1022$ \\ \hline
+    \end{tabular}
+    \caption{Bảng tính Information Gain cho toàn bộ 6 ngưỡng chia ứng viên của thuộc tính liên tục $a_3$}
+    \end{table}
+
+    $\Longrightarrow$ So sánh cả 3 thuộc tính: $\text{Gain}(a_1) = \mathbf{0.2294} > \text{Gain}(a_3 \le 2.0) = 0.1427 > \text{Gain}(a_2) = 0.0072$. Vậy \textbf{thuộc tính phân tách tốt nhất theo Information Gain là $a_1$}.
+
+    \item \textbf{Câu (f) [Ex6] \& Câu (c) [Ex8] --- Chọn Best split giữa $a_1$ và $a_2$ theo Gini Index:}
+    \begin{itemize}
+        \item Với $a_1$: $\text{Gini}(a_1=T) = 1 - (3/4)^2 - (1/4)^2 = 0.3750$;\quad $\text{Gini}(a_1=F) = 1 - (1/5)^2 - (4/5)^2 = 0.3200 \implies \text{Gini}_{a_1}(S) = \frac{4}{9}(0.3750) + \frac{5}{9}(0.3200) = \mathbf{0.3444}$.
+        \item Với $a_2$: $\text{Gini}(a_2=T) = 1 - (2/5)^2 - (3/5)^2 = 0.4800$;\quad $\text{Gini}(a_2=F) = 1 - (2/4)^2 - (2/4)^2 = 0.5000 \implies \text{Gini}_{a_2}(S) = \frac{5}{9}(0.4800) + \frac{4}{9}(0.5000) = \mathbf{0.4889}$.
+        \item \textbf{Kết luận:} Vì $\text{Gini}_{a_1}(S) = 0.3444 < \text{Gini}_{a_2}(S) = 0.4889$, \textbf{$a_1$ là thuộc tính phân tách tốt nhất theo chỉ số Gini}.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bài tập Ex7 (Trang 7 --- Decision Tree): Tính Gini Index cho bảng 20 khách hàng}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{|l|l|c|l|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Câu}} & \textbf{\textcolor{uednavy}{Thuộc tính \& Phân bố nhánh}} & \textbf{\textcolor{uednavy}{Weighted Gini}} & \textbf{\textcolor{uednavy}{Nhận xét \& Kết luận}} \\ \hline
+\textbf{(a)} & Toàn bộ tập dữ liệu ($10\text{ C0}, 10\text{ C1}$) & $\mathbf{0.5000}$ & $1 - (10/20)^2 - (10/20)^2 = 0.50$ \\ \hline
+\textbf{(b)} & \texttt{Customer ID} (20 nhánh, mỗi nhánh 1 mẫu) & $\mathbf{0.0000}$ & Không dùng vì gây Overfitting \\ \hline
+\textbf{(c)} & \texttt{Gender}: $M(6,4)\to 0.48$;\ $F(4,6)\to 0.48$ & $\mathbf{0.4800}$ & $\frac{10}{20}(0.48) + \frac{10}{20}(0.48) = 0.4800$ \\ \hline
+\textbf{(d)} & \textbf{\texttt{Car Type}}: \textit{Family}$(1,3)\to 0.375$; \textit{Sports}$(8,0)\to 0$; \textit{Luxury}$(1,7)\to 0.21875$ & $\mathbf{0.1625}$ & $\frac{4}{20}(0.375) + \frac{8}{20}(0) + \frac{8}{20}(0.21875)$ \\ \hline
+\textbf{(e)} & \texttt{Shirt Size}: \textit{Small}$(3,2)\to 0.48$; \textit{Medium}$(3,4)\to 0.4898$; \textit{Large/XL}$(2,2)\to 0.5$ & $\mathbf{0.4914}$ & Độ tạp chất sau chia còn rất cao \\ \hline
+\end{tabular}
+\caption{Bảng tổng hợp tính tay Gini Index cho bài tập Ex7 (20 khách hàng)}
+\end{table}
+
+\textbf{Câu (f) Kết luận:} Giữa 3 thuộc tính \texttt{Gender} ($0.4800$), \texttt{Car Type} ($0.1625$) và \texttt{Shirt Size} ($0.4914$), thuộc tính \textbf{\texttt{Car Type}} là thuộc tính tốt nhất để phân nhánh vì đạt chỉ số Gini nhỏ nhất ($0.1625$).
+
+\subsection{Bài tập Ex7 (Trang 8 --- K-Means): Phân cụm 8 điểm dữ liệu với $k = 3$}
+
+\textbf{Đề bài:} Phân cụm 8 điểm $A_1(2,10), A_2(2,5), A_3(8,4), A_4(5,8), A_5(7,5), A_6(6,4), A_7(1,2), A_8(4,9)$ thành $k = 3$ cụm bằng khoảng cách Euclid. Chọn 3 tâm khởi tạo chuẩn theo giáo trình là $C_1^{(0)} = A_1(2, 10)$, $C_2^{(0)} = A_4(5, 8)$ và $C_3^{(0)} = A_7(1, 2)$:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{|c||c|c|c|c||c|c|c|c||c|c|c|c|}
+\hline
+\rowcolor{uedice} & \multicolumn{4}{c||}{\textbf{Vòng lặp 1}: $(2,10), (5,8), (1,2)$} & \multicolumn{4}{c||}{\textbf{Vòng lặp 2}: $(2,10), (6,6), (1.5,3.5)$} & \multicolumn{4}{c|}{\textbf{Vòng lặp 3}: $(3,9.5), (6.5,5.25), (1.5,3.5)$} \\ \hline
+\rowcolor{uedice} \textbf{Điểm} & $d_1$ & $d_2$ & $d_3$ & \textbf{Cụm} & $d_1$ & $d_2$ & $d_3$ & \textbf{Cụm} & $d_1$ & $d_2$ & $d_3$ & \textbf{Cụm} \\ \hline
+$A_1(2,10)$ & \textbf{0.00} & 3.61 & 8.06 & \textbf{C1} & \textbf{0.00} & 5.66 & 6.52 & \textbf{C1} & \textbf{1.12} & 6.54 & 6.52 & \textbf{C1} \\ \hline
+$A_2(2,5)$ & 5.00 & 4.24 & \textbf{3.16} & \textbf{C3} & 5.00 & 4.12 & \textbf{1.58} & \textbf{C3} & 4.61 & 4.51 & \textbf{1.58} & \textbf{C3} \\ \hline
+$A_3(8,4)$ & 8.49 & \textbf{5.00} & 7.28 & \textbf{C2} & 8.49 & \textbf{2.83} & 6.52 & \textbf{C2} & 7.43 & \textbf{1.95} & 6.52 & \textbf{C2} \\ \hline
+$A_4(5,8)$ & 3.61 & \textbf{0.00} & 7.21 & \textbf{C2} & 3.61 & \textbf{2.24} & 5.70 & \textbf{C2} & \textbf{2.50} & 3.13 & 5.70 & \textbf{C1} \\ \hline
+$A_5(7,5)$ & 7.07 & \textbf{3.61} & 6.71 & \textbf{C2} & 7.07 & \textbf{1.41} & 5.70 & \textbf{C2} & 6.02 & \textbf{0.56} & 5.70 & \textbf{C2} \\ \hline
+$A_6(6,4)$ & 7.21 & \textbf{4.12} & 5.39 & \textbf{C2} & 7.21 & \textbf{2.00} & 4.53 & \textbf{C2} & 6.26 & \textbf{1.35} & 4.53 & \textbf{C2} \\ \hline
+$A_7(1,2)$ & 8.06 & 7.21 & \textbf{0.00} & \textbf{C3} & 8.06 & 6.40 & \textbf{1.58} & \textbf{C3} & 7.76 & 6.39 & \textbf{1.58} & \textbf{C3} \\ \hline
+$A_8(4,9)$ & 2.24 & \textbf{1.41} & 7.62 & \textbf{C2} & \textbf{2.24} & 3.61 & 6.04 & \textbf{C1} & \textbf{1.12} & 4.51 & 6.04 & \textbf{C1} \\ \hline
+\end{tabular}
+\caption{Bảng tính khoảng cách Euclid chi tiết qua các vòng lặp của thuật toán K-Means ($k = 3$)}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Cập nhật tâm sau Vòng lặp 3:}
+    \begin{itemize}
+        \item \textbf{Cụm 1:} $\{A_1(2,10),\ A_4(5,8),\ A_8(4,9)\} \implies C_1^{(3)} = \left(\frac{2+5+4}{3}, \frac{10+8+9}{3}\right) = \mathbf{(3.67,\ 9.00)}$.
+        \item \textbf{Cụm 2:} $\{A_3(8,4),\ A_5(7,5),\ A_6(6,4)\} \implies C_2^{(3)} = \left(\frac{8+7+6}{3}, \frac{4+5+4}{3}\right) = \mathbf{(7.00,\ 4.33)}$.
+        \item \textbf{Cụm 3:} $\{A_2(2,5),\ A_7(1,2)\} \implies C_3^{(3)} = \left(\frac{2+1}{2}, \frac{5+2}{2}\right) = \mathbf{(1.50,\ 3.50)}$.
+    \end{itemize}
+    \item \textbf{Vòng lặp 4:} Tính khoảng cách tới 3 tâm mới $(3.67, 9.00),\ (7.00, 4.33),\ (1.50, 3.50)$, không có bất kỳ điểm nào thay đổi cụm $\Longrightarrow$ \textbf{Thuật toán K-Means hội tụ hoàn toàn!}
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{ex7_kmeans_clustering.png}
+    \caption{Biểu đồ trực quan hóa 8 điểm dữ liệu trước và sau khi phân cụm K-Means ($k = 3$)}
+\end{figure}
+
+\subsection{Bài tập Ex8 \& Ex9: Khai phá Luật kết hợp (Support và Confidence trên 10 giao dịch)}
+
+Xét bảng 10 giao dịch mua hàng (\texttt{Transaction ID: 0001..0038}) của 5 khách hàng (\texttt{Customer ID: 1..5}).
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|l|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Đại lượng cần tính}} & \textbf{\textcolor{uednavy}{Theo Transaction ID ($N=10$ giỏ)}} & \textbf{\textcolor{uednavy}{Theo Customer ID ($N=5$ khách)}} & \textbf{\textcolor{uednavy}{Diễn giải các giỏ hàng thỏa mãn}} \\ \hline
+\textbf{(a) $s(\{e\})$} & $8/10 = \mathbf{0.80}$ ($80\%$) & $4/5 = \mathbf{0.80}$ ($80\%$) & 8 giao dịch chứa $e$ (trừ \texttt{0029, 0040}) \\ \hline
+\textbf{(a) $s(\{b, d\})$} & $2/10 = \mathbf{0.20}$ ($20\%$) & $5/5 = \mathbf{1.00}$ ($100\%$) & 2 giao dịch chứa $\{b,d\}$: \texttt{0012, 0022} \\ \hline
+\textbf{(a) $s(\{b, d, e\})$} & $2/10 = \mathbf{0.20}$ ($20\%$) & $4/5 = \mathbf{0.80}$ ($80\%$) & 2 giao dịch chứa $\{b,d,e\}$: \texttt{0012, 0022} \\ \hline
+\textbf{(b) $\text{conf}(\{b, d\} \to \{e\})$} & $\frac{0.20}{0.20} = \mathbf{1.00}$ ($100\%$) & $\frac{0.80}{1.00} = \mathbf{0.80}$ ($80\%$) & Công thức $\frac{s(\{b,d,e\})}{s(\{b,d\})}$ \\ \hline
+\textbf{(b) $\text{conf}(\{e\} \to \{b, d\})$} & $\frac{0.20}{0.80} = \mathbf{0.25}$ ($25\%$) & $\frac{0.80}{0.80} = \mathbf{1.00}$ ($100\%$) & Công thức $\frac{s(\{b,d,e\})}{s(\{e\})}$ \\ \hline
+\end{tabular}
+\caption{Kết quả tính Support và Confidence cho bài tập Ex8 và Ex9}
+\end{table}
+
+\textbf{Trả lời câu hỏi \textit{``Is confidence a symmetric measure?''}:}
+\textbf{Không (No)!} Độ tin cậy (\textit{Confidence}) \textbf{không phải là một độ đo đối xứng}, bởi vì $\text{conf}(X \to Y) = \frac{s(X \cup Y)}{s(X)}$ trong khi $\text{conf}(Y \to X) = \frac{s(X \cup Y)}{s(Y)}$. Khi $s(X) \ne s(Y)$ (như $s(\{b,d\}) = 0.20 \ne s(\{e\}) = 0.80$), hai giá trị độ tin cậy hoàn toàn khác nhau ($100\% \ne 25\%$).
+
+\subsection{Bài tập Ex10: Sinh tập ứng viên 4-itemsets và Cắt tỉa trong thuật toán Apriori}
+
+Cho tập 8 mẫu 3-itemsets phổ biến trên miền 5 phần tử $I = \{1, 2, 3, 4, 5\}$:
+\[
+    F_3 = \big\{ \{1,2,3\},\ \{1,2,4\},\ \{1,2,5\},\ \{1,3,4\},\ \{1,3,5\},\ \{2,3,4\},\ \{2,3,5\},\ \{3,4,5\} \big\}
+\]
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|p{4.3cm}|p{10.4cm}|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Yêu cầu câu hỏi}} & \textbf{\textcolor{uednavy}{Các bước thực hiện và Kết quả}} \\ \hline
+\textbf{(a) Chiến lược gộp $F_{k-1} \times F_1$} & Mở rộng mỗi tập $\{i_1, i_2, i_3\} \in F_3$ với phần tử $\{j\} \in F_1$ sao cho $j > i_3$:\newline
+$\bullet$ Từ $\{1,2,3\}$ ghép với $4, 5 \to \mathbf{\{1,2,3,4\},\ \{1,2,3,5\}}$\newline
+$\bullet$ Từ $\{1,2,4\}$ ghép với $5 \to \mathbf{\{1,2,4,5\}}$\newline
+$\bullet$ Từ $\{1,3,4\}$ ghép với $5 \to \mathbf{\{1,3,4,5\}}$\newline
+$\bullet$ Từ $\{2,3,4\}$ ghép với $5 \to \mathbf{\{2,3,4,5\}}$\newline
+$\Longrightarrow$ \textbf{5 ứng viên:} $\{1,2,3,4\}, \{1,2,3,5\}, \{1,2,4,5\}, \{1,3,4,5\}, \{2,3,4,5\}$. \\ \hline
+\textbf{(b) Thủ tục Apriori $F_{k-1} \times F_{k-1}$} & Ghép các cặp trong $F_3$ có chung $k-2 = 2$ phần tử đầu tiên:\newline
+$\bullet$ Tiền tố $(1,2)$: $\{1,2,3\}\bowtie\{1,2,4\}\to\mathbf{\{1,2,3,4\}}$; $\{1,2,3\}\bowtie\{1,2,5\}\to\mathbf{\{1,2,3,5\}}$; $\{1,2,4\}\bowtie\{1,2,5\}\to\mathbf{\{1,2,4,5\}}$\newline
+$\bullet$ Tiền tố $(1,3)$: $\{1,3,4\}\bowtie\{1,3,5\}\to\mathbf{\{1,3,4,5\}}$\newline
+$\bullet$ Tiền tố $(2,3)$: $\{2,3,4\}\bowtie\{2,3,5\}\to\mathbf{\{2,3,4,5\}}$\newline
+$\Longrightarrow$ \textbf{5 ứng viên:} $\{1,2,3,4\}, \{1,2,3,5\}, \{1,2,4,5\}, \{1,3,4,5\}, \{2,3,4,5\}$. \\ \hline
+\textbf{(c) Sống sót qua bước Candidate Pruning} & Kiểm tra mọi tập con 3 phần tử của từng ứng viên xem có thuộc $F_3$ không:\newline
+$\bullet$ $\mathbf{\{1,2,3,4\}}$: 4 tập con $\{1,2,3\}, \{1,2,4\}, \{1,3,4\}, \{2,3,4\} \in F_3 \to$ \textbf{SỐNG SÓT}.\newline
+$\bullet$ $\mathbf{\{1,2,3,5\}}$: 4 tập con $\{1,2,3\}, \{1,2,5\}, \{1,3,5\}, \{2,3,5\} \in F_3 \to$ \textbf{SỐNG SÓT}.\newline
+$\bullet$ $\{1,2,4,5\}$: bị loại vì $\{1,4,5\} \notin F_3$ và $\{2,4,5\} \notin F_3$.\newline
+$\bullet$ $\{1,3,4,5\}$: bị loại vì $\{1,4,5\} \notin F_3$.\newline
+$\bullet$ $\{2,3,4,5\}$: bị loại vì $\{2,4,5\} \notin F_3$.\newline
+$\Longrightarrow$ \textbf{Kết quả cuối cùng câu (c):} Chỉ còn \textbf{$\{1, 2, 3, 4\}$} và \textbf{$\{1, 2, 3, 5\}$}. \\ \hline
+\end{tabular}
+\caption{Lời giải chi tiết bài tập Ex10 --- Sinh ứng viên và cắt tỉa trong thuật toán Apriori}
+\end{table}
+
+\newpage
+\section{PHẦN 3: CHƯƠNG TRÌNH ỨNG DỤNG THỰC TẾ}
+
+\subsection{Mô tả bài toán}
+Trong lĩnh vực y tế dự phòng và tim mạch học, việc phát hiện sớm nguy cơ hẹp động mạch vành thông qua các chỉ số lâm sàng không xâm lấn đóng vai trò quyết định giúp giảm tỷ lệ biến chứng nhồi máu cơ tim. Đề tài xây dựng chương trình ứng dụng thực tế \textbf{``Hệ thống Khai phá dữ liệu Lâm sàng \& Hỗ trợ Chẩn đoán Bệnh tim Đa thuật toán''} tích hợp đồng bộ các kỹ thuật đã học trong học phần: \textbf{Tiền xử lý \& Giảm số chiều dữ liệu bằng PCA}, \textbf{Phân lớp chẩn đoán (K-NN, Na\"ive Bayes, Decision Tree C4.5 \& CART)}, \textbf{Phân cụm K-Means} và \textbf{Khai phá luật kết hợp triệu chứng Apriori}.
+
+\subsection{Mô tả dữ liệu}
+Hệ thống sử dụng bộ dữ liệu chuẩn quốc tế \textbf{UCI Heart Disease (Cleveland Clinic Foundation)} gồm $N = 303$ hồ sơ bệnh nhân với 13 thuộc tính đặc trưng lâm sàng (\texttt{age}: tuổi, \texttt{sex}: giới tính, \texttt{cp}: loại đau ngực 1--4, \texttt{trestbps}: huyết áp tâm thu lúc nghỉ, \texttt{chol}: cholesterol huyết thanh, \texttt{fbs}: đường huyết lúc đói, \texttt{restecg}: điện tâm đồ, \texttt{thalach}: nhịp tim tối đa, \texttt{exang}: đau thắt ngực khi gắng sức, \texttt{oldpeak}: độ chênh xuống đoạn ST, \texttt{slope}: độ dốc đỉnh ST, \texttt{ca}: số mạch vành chính $0\text{--}3$, \texttt{thal}: chỉ số thalassemia) và cột nhãn mục tiêu \texttt{disease}:
+\begin{itemize}
+    \item Nhãn \texttt{0 (Healthy --- Không mắc bệnh tim)}: 164 bệnh nhân ($54.13\%$).
+    \item Nhãn \texttt{1 (HeartDisease --- Mắc bệnh tim)}: 139 bệnh nhân ($45.87\%$).
+\end{itemize}
+
+\subsection{Mô tả hệ thống được cài đặt}
+Hệ thống phần mềm được phát triển bằng ngôn ngữ \textbf{Python 3.12} (tích hợp thư viện \texttt{scikit-learn, pandas, numpy, matplotlib, seaborn} và giao diện Web tương tác \texttt{Streamlit}) gồm 4 mô-đun chức năng:
+\begin{enumerate}
+    \item \textbf{Mô-đun Tiền xử lý \& Giảm chiều PCA:} Tự động điền giá trị khuyết bằng trung vị, chuẩn hóa Z-score (\texttt{StandardScaler}) và chiếu không gian 13 chiều xuống 2 thành phần chính ($\text{PC}_1, \text{PC}_2$) để trực quan hóa.
+    \item \textbf{Mô-đun Huấn luyện \& Đối sánh Đa thuật toán Phân lớp:} Chia dữ liệu theo tỷ lệ 80\% Huấn luyện (242 mẫu) -- 20\% Kiểm thử (61 mẫu), huấn luyện đồng thời K-NN, Na\"ive Bayes, Cây quyết định C4.5 (Entropy) và CART (Gini), xuất ma trận nhầm lẫn Confusion Matrix.
+    \item \textbf{Mô-đun Chẩn đoán Bệnh nhân mới theo thời gian thực:} Cho phép bác sĩ nhập 13 thông số xét nghiệm của một bệnh nhân mới và nhận kết quả dự đoán tức thời kèm xác suất nguy cơ.
+    \item \textbf{Mô-đun Phân cụm K-Means \& Khai phá Luật kết hợp:} Phân nhóm hồ sơ bệnh nhân thành $k=3$ phân khúc nguy cơ và trích xuất các luật kết hợp triệu chứng có độ tin cậy $\ge 90\%$.
+\end{enumerate}
+
+\subsection{Kết quả và Phân tích}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{uedice} \textbf{\textcolor{uednavy}{Mô hình Thuật toán}} & \textbf{\textcolor{uednavy}{TN}} & \textbf{\textcolor{uednavy}{FP}} & \textbf{\textcolor{uednavy}{FN}} & \textbf{\textcolor{uednavy}{TP}} & \textbf{\textcolor{uednavy}{Accuracy}} & \textbf{\textcolor{uednavy}{Precision}} & \textbf{\textcolor{uednavy}{Recall}} & \textbf{\textcolor{uednavy}{F1-Score}} \\ \hline
+\textbf{1. K-NN ($k = 5$, Euclidean)} & \textbf{26} & \textbf{7} & \textbf{1} & \textbf{27} & \textbf{86.89\%} & \textbf{79.41\%} & \textbf{96.43\%} & \textbf{87.10\%} \\ \hline
+2. K-NN ($k = 7$, Euclidean) & 26 & 7 & 2 & 26 & 85.25\% & 78.79\% & 92.86\% & 85.25\% \\ \hline
+\textbf{3. Na\"ive Bayes (GaussianNB)} & \textbf{26} & \textbf{7} & \textbf{1} & \textbf{27} & \textbf{86.89\%} & \textbf{79.41\%} & \textbf{96.43\%} & \textbf{87.10\%} \\ \hline
+4. Decision Tree (C4.5 / Entropy) & 26 & 7 & 6 & 22 & 78.69\% & 75.86\% & 78.57\% & 77.19\% \\ \hline
+5. Decision Tree (CART / Gini) & 25 & 8 & 5 & 23 & 78.69\% & 74.19\% & 82.14\% & 77.97\% \\ \hline
+\end{tabular}
+\caption{Bảng đối sánh hiệu năng thực nghiệm của các thuật toán trên tập dữ liệu UCI Heart Disease (80/20)}
+\end{table}
+
+\textbf{Phân tích chuyên môn:}
+\begin{itemize}
+    \item Hai mô hình \textbf{K-NN ($k=5$)} và \textbf{Na\"ive Bayes} đạt hiệu năng cao nhất với \textbf{Accuracy = 86.89\%} và \textbf{F1-Score = 87.10\%}. Đặc biệt, chỉ số \textbf{Độ nhạy (Recall = 96.43\%)} cho thấy hai mô hình này nhận diện đúng tới $27/28$ ca bệnh tim thực sự trong tập kiểm thử, chỉ bỏ sót đúng $FN = 1$ ca --- đáp ứng tiêu chuẩn an toàn rất cao trong sàng lọc y tế.
+    \item Mô hình \textbf{Cây quyết định (C4.5 và CART)} đạt độ chính xác $78.69\%$ nhưng mang lại giá trị giải thích lâm sàng trực quan khi chỉ ra 3 nút phân nhánh quan trọng nhất là \texttt{thal}, \texttt{cp} (loại đau ngực) và \texttt{ca} (số mạch vành bị hẹp).
+\end{itemize}
+
+\subsection{Kết luận}
+Báo cáo đã hoàn thành toàn diện từ hệ thống lý thuyết 12 chương, giải tay chi tiết 10 bài tập thực hành đến xây dựng chương trình ứng dụng thực tế đa thuật toán trên bộ dữ liệu chuẩn UCI. Kết quả nghiên cứu khẳng định việc kết hợp tiền xử lý dữ liệu bài bản (chuẩn hóa, chọn lọc đặc trưng và giảm chiều PCA) với các thuật toán Khai phá dữ liệu giúp tạo ra hệ thống hỗ trợ ra quyết định có độ chính xác và độ tin cậy cao.
+
+\subsection{Tài liệu tham khảo}
+\begin{enumerate}
+    \item Pang-Ning Tan, Michael Steinbach, Anuj Karpatne, Vipin Kumar (2019), \textit{Introduction to Data Mining (2nd Edition)}, Pearson Education.
+    \item Jiawei Han, Micheline Kamber, Jian Pei (2012), \textit{Data Mining: Concepts and Techniques (3rd Edition)}, Morgan Kaufmann Publishers.
+    \item TS. Nguyễn Thị Ngọc Anh, \textit{Bài giảng và Đề cương Học phần Khai phá dữ liệu}, Khoa Toán -- Tin, Trường Đại học Sư phạm -- Đại học Đà Nẵng.
+    \item UCI Machine Learning Repository, \textit{Heart Disease Dataset \& Iris Plants Database}, University of California, Irvine (\url{https://archive.ics.uci.edu/ml/}).
+    \item Ian H. Witten, Eibe Frank, Mark A. Hall (2016), \textit{Data Mining: Practical Machine Learning Tools and Techniques (WEKA)}, Morgan Kaufmann.
+\end{enumerate}
+
+\end{document}
